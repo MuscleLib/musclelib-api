@@ -1,6 +1,6 @@
 // Temporary Cloudflare Worker that copies photos from the public API to R2, without access keys:
 // the bucket comes from the binding PHOTOS. It only writes known photo names that are not there yet.
-// See "Photo Storage" in the README. Remove the Worker when the copy ends.
+// Called by scripts/upload-media.js. Remove the Worker when the copy ends.
 const SOURCE = "https://libapi.vercel.app/exercises";
 const PREFIX = "exercises/v1";
 const MAX_PER_CALL = 40; // The free plan allows 50 external requests per call.

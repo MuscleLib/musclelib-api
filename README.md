@@ -70,28 +70,6 @@ To check the cache in production, call the same address twice and read `X-Vercel
 
 The server connects to MongoDB on the first request that needs it and shares that connection. A failed attempt is repeated once within the same request; if the database is still unavailable, the answer is `503` with `Retry-After`, and the next request tries again. Images, `/api/ping` and `/openapi.json` do not use the database.
 
-## Photo Storage
-
-Photos are files of this repository. They can also be served from Cloudflare R2 (bucket `musclelib-assets`), so their bytes do not go through Vercel. With `MEDIA_URL` set, both photo addresses (`/exercises/{id}/{index}.jpg` and `/api/exercises/{id}/{index}.jpg`) answer `302` to `{MEDIA_URL}/exercises/v1/{id}/{index}.jpg`. Without it, nothing changes.
-
-1. **Public address:** in Cloudflare, connect a custom domain to the bucket. `r2.dev` addresses are rate limited and meant for testing only.
-2. **CORS:** in the bucket settings, allow every origin to read:
-   ```json
-   [{ "AllowedOrigins": ["*"], "AllowedMethods": ["GET", "HEAD"], "MaxAgeSeconds": 86400 }]
-   ```
-3. **Copy:** publish `scripts/media-copy-worker.mjs` as a temporary Worker with the R2 binding `PHOTOS` pointing to the bucket. No access key is needed. Then run it as many times as necessary; it skips what is already there and never deletes:
-   ```bash
-   WORKER_URL=https://<worker address> node scripts/upload-media.js
-   ```
-   Delete the Worker at the end.
-4. **Check:** compare all photos with the public address (size, type, cache and CORS):
-   ```bash
-   MEDIA_URL=https://<public address> node scripts/check-media.js
-   ```
-5. **Switch:** when it passes, set `MEDIA_URL` in the Vercel project and redeploy. To go back, remove it and redeploy.
-
-Files under `v1` are cached for one year and never change. To replace photos, change `MEDIA_PREFIX` in `api/media.js` and `PREFIX` in the Worker to the next version and run the upload again. Keep the photos in the repository until production has been verified.
-
 ## API Endpoints
 
 ### Health Check
