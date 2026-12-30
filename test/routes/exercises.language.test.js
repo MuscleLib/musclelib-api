@@ -24,6 +24,7 @@ describe("exercise request language negotiation", () => {
   beforeEach(() => {
     resetCache();
     resetSearchIndex();
+    jest.spyOn(Exercise, "countDocuments").mockResolvedValue(1);
     jest.spyOn(Exercise, "find").mockReturnValue({
       sort() { return this; },
       select() { return this; },

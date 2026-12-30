@@ -8,7 +8,10 @@ require("dotenv").config();
 
 const exerciseRoutes = require("../api/exerciseRoutes");
 const Exercise = require("../api/Exercise");
+const openApi = require("../openapi.json");
+const { logInternalError } = require("../api/routes/exercises/shared");
 const { getDocsUrl } = require("../api/docsUrl");
+const { errorHandler, notFoundHandler } = require("../api/errorHandlers");
 const { setImageCache } = require("../api/httpCache");
 
 const DOCS_URL = getDocsUrl();
@@ -88,7 +91,7 @@ app.use((req, res, next) => {
 });
 */
 
-app.use(cors());
+app.use(cors({ exposedHeaders: ["X-Total-Count"] }));
 app.use(express.json());
 app.use("/exercises", express.static(path.resolve(__dirname, "../exercises"), {
   setHeaders: (res, filePath) => {
@@ -97,6 +100,12 @@ app.use("/exercises", express.static(path.resolve(__dirname, "../exercises"), {
 }));
 app.use("/api/exercises", exerciseRoutes);
 
+// Especificação usada para gerar a documentação
+app.get("/openapi.json", (req, res) => {
+  res.set("Cache-Control", "public, max-age=0, s-maxage=3600");
+  res.json(openApi);
+});
+
 // Endpoint para contar exercícios e imagens
 app.get("/stats", async (req, res) => {
   try {
@@ -104,8 +113,8 @@ app.get("/stats", async (req, res) => {
     const totalImages = totalExercises * 2;
     res.json({ totalExercises, totalImages });
   } catch (error) {
-    console.error("Erro ao buscar estatísticas:", error);
-    res.status(500).json({ message: "Erro ao buscar estatísticas", error: error.message });
+    logInternalError("[stats] Failed to count exercises", error);
+    res.status(500).json({ message: "Erro ao buscar estatísticas" });
   }
 });
 
@@ -144,6 +153,10 @@ app.use((err, req, res, next) => {
   res.status(500).json({ message: "Erro interno no servidor", error: err.message });
 });
 */
+
+// Respostas de erro sempre em JSON
+app.use(notFoundHandler);
+app.use(errorHandler);
 
 // Inicialização do servidor
 app.listen(PORT, () => {

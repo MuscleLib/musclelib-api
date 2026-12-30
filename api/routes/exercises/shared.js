@@ -97,6 +97,26 @@ const errorMessages = {
     pt: "Erro ao buscar exercícios.",
     es: "Error al buscar ejercicios.",
   },
+  exerciseNotFound: {
+    en: "Exercise not found.",
+    pt: "Exercício não encontrado.",
+    es: "Ejercicio no encontrado.",
+  },
+  routeNotFound: {
+    en: "Route not found. See the documentation: https://musclelib-docs.vercel.app",
+    pt: "Rota não encontrada. Consulte a documentação: https://musclelib-docs.vercel.app",
+    es: "Ruta no encontrada. Consulte la documentación: https://musclelib-docs.vercel.app",
+  },
+  badRequest: {
+    en: "Invalid request.",
+    pt: "Requisição inválida.",
+    es: "Solicitud no válida.",
+  },
+  serverError: {
+    en: "Internal server error.",
+    pt: "Erro interno no servidor.",
+    es: "Error interno del servidor.",
+  },
   notFoundImage: {
     en: "image not found in the database, check the name and try again",
     pt: "Imagem não encontrada no banco de dados, verifique o nome e tente novamente",
@@ -120,6 +140,7 @@ const validFields = [
   "category",
   "images",
   "name",
+  "id",
 ];
 const validFieldSet = new Set(validFields);
 

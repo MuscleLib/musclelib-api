@@ -1,5 +1,7 @@
 const { setDataCache } = require("../../httpCache");
 const { getSearchIndex } = require("../../searchIndexCache");
+const { getTranslations } = require("../../translationCache");
+const { createHydratedMatcher, hasLocalizedFilters, resolveFilterSlugs } = require("./filterQuery");
 const {
   buildImagePaths,
   errorMessages,
@@ -36,6 +38,10 @@ module.exports = async (req, res) => {
   }
 
   try {
+    const translations = hasLocalizedFilters(req.query) ? await getTranslations() : {};
+    const { error, slugsByField } = resolveFilterSlugs(translations, req.query, lang);
+    if (error) return res.status(error.status).json(error.body);
+
     const fuse = await getSearchIndex();
     const results = fuse.search(query);
 
@@ -54,14 +60,16 @@ module.exports = async (req, res) => {
       });
     }
 
-    const matchedExercises = filteredResults.slice(page * limit, (page + 1) * limit).map((result) =>
+    const matchesFilters = createHydratedMatcher(translations, slugsByField, lang);
+    const matches = filteredResults.filter((result) => matchesFilters(result.item));
+    const matchedExercises = matches.slice(page * limit, (page + 1) * limit).map((result) =>
       serializeExercise(result.item, lang, fields, {
         imageFormatter: (exercise) => buildImagePaths(exercise.id),
       }),
     );
 
     setDataCache(req, res);
-    res.json({ total: filteredResults.length, page, limit, exercises: matchedExercises });
+    res.json({ total: matches.length, page, limit, exercises: matchedExercises });
   } catch (err) {
     logInternalError("[exercise-search] Failed to search exercises", err);
     res.status(500).json({

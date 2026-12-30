@@ -31,6 +31,7 @@ beforeEach(() => {
   getTranslations.mockResolvedValue({
     muscle_translations: { traps: { en: "traps", pt: "trapézio", es: "trapecios" } },
   });
+  jest.spyOn(Exercise, "countDocuments").mockResolvedValue(catalog.length);
   jest.spyOn(Exercise, "find").mockImplementation(() => {
     const query = { lean: jest.fn().mockResolvedValue(catalog) };
     for (const method of ["sort", "skip", "limit", "select"]) query[method] = jest.fn(() => query);

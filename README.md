@@ -1,6 +1,6 @@
 # MuscleLib API
 
-![Version](https://img.shields.io/badge/version-2.3.0-orange.svg) ![Node.js](https://img.shields.io/badge/node.js-%3E%3D20%20%3C25-green.svg) ![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Version](https://img.shields.io/badge/version-2.4.0-orange.svg) ![Node.js](https://img.shields.io/badge/node.js-%3E%3D20%20%3C25-green.svg) ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ## About
 
@@ -84,6 +84,8 @@ Returns paginated exercises matching the applied filters.
 
 Pagination defaults to `page=0` and `limit=50`. Both parameters must be non-negative/positive integer strings respectively, and `limit` is capped at **100**. Invalid, repeated, non-integer, or oversized values return HTTP `400`. Internal failures return a stable localized error message; diagnostic logs include only safe error metadata, not raw exception messages.
 
+The `X-Total-Count` response header has the number of exercises that match the filters on all pages. It is readable from browsers.
+
 Filters and pagination run in MongoDB; only the requested page is loaded for localization. Results are ordered by ascending MongoDB `_id` before pagination. Pages are zero-indexed, and an empty page (including one past the last matching exercise) returns the localized 404 response shown below. With `fields`, MongoDB fetches the requested fields plus `_id`, `id`, `name`, and `images` required for serialization and source-data recovery.
 
 **Query Parameters:**
@@ -103,7 +105,7 @@ Filters and pagination run in MongoDB; only the requested page is loaded for loc
 | `secondaryMuscles` | `string` | — | Filter by secondary muscle |
 | `id` | `string` | — | Exact stored exercise ID |
 
-The seven localized filters (`force`, `level`, `mechanic`, `equipment`, `category`, `primaryMuscles`, and `secondaryMuscles`) accept a single value in the selected language, as returned by `/api/exercises/filters`. A display label shared by multiple stored slugs matches all of them. Multiple filters are combined with AND; muscle filters match any element of the respective stored muscle array. Invalid localized values return HTTP 400 with `avaliableOptions`. `id` matches a single stored exercise ID exactly.
+The seven localized filters (`force`, `level`, `mechanic`, `equipment`, `category`, `primaryMuscles`, and `secondaryMuscles`) accept a single value in the selected language, as returned by `/api/exercises/filters`. A display label shared by multiple stored slugs matches all of them. Multiple filters are combined with AND; muscle filters match any element of the respective stored muscle array. Invalid localized values return HTTP 400 with `availableOptions` (the misspelled `avaliableOptions` is still sent for existing callers). `id` matches a single stored exercise ID exactly.
 
 Some Portuguese labels were corrected: `trapézio` (was `armadilhas`), `abdutores` (was `raptores`), `panturrilhas` (was `vitelos`), `strongman` (was `homem forte`), `powerlifting` (was `levantamento de peso`), and `barra W` (was `barra de enrolar e-z`). Filters with `lang=pt` still accept the previous labels; responses and `/filters` return only the corrected ones.
 
@@ -111,11 +113,11 @@ For compatibility with callers written before `mechanic` was localized, `mechani
 
 Only the parameters in the table above are accepted, and `id` may appear only once. Any other query parameter (including misspelled names such as `Force`, or operator-shaped keys such as `force[$ne]`) returns a localized HTTP 400 that lists the rejected names in `invalidParameters` and the accepted parameters in `message`. Arbitrary query fields or operators are never passed to MongoDB.
 
-> **Behavior change:** previously, unknown query parameters (and a repeated `id`) returned HTTP 404 `No exercises found.`, and `mechanic` only matched its stored slug: localized labels such as `composto` and unknown values both returned 404. Unknown parameters now return HTTP 400 with `invalidParameters`; `mechanic` accepts localized labels, and unknown `mechanic` values return HTTP 400 with `avaliableOptions`. HTTP 404 is now reserved for valid requests with no matching exercises on the requested page.
+> **Behavior change:** previously, unknown query parameters (and a repeated `id`) returned HTTP 404 `No exercises found.`, and `mechanic` only matched its stored slug: localized labels such as `composto` and unknown values both returned 404. Unknown parameters now return HTTP 400 with `invalidParameters`; `mechanic` accepts localized labels, and unknown `mechanic` values return HTTP 400 with `availableOptions`. HTTP 404 is now reserved for valid requests with no matching exercises on the requested page.
 
 The maximum `limit` is now **100**; larger values return a localized HTTP 400 error rather than being silently clamped. The `page` value and offset (`page * limit`) must fit within JavaScript's safe integer range (maximum `9007199254740991`). Excessive pages have a dedicated localized error, and excessive offsets report the maximum page allowed for the requested limit.
 
-Valid `fields` values: `name`, `force`, `level`, `mechanic`, `equipment`, `primaryMuscles`, `secondaryMuscles`, `instructions`, `category`, `images`.
+Valid `fields` values: `name`, `force`, `level`, `mechanic`, `equipment`, `primaryMuscles`, `secondaryMuscles`, `instructions`, `category`, `images`, `id`.
 
 Send field selection as one comma-separated parameter (for example, `fields=name,images`). Repeated `fields` parameters return a JSON validation error with HTTP 400 in both listing and search.
 
@@ -169,6 +171,22 @@ curl "https://libapi.vercel.app/api/exercises?muscle=chest"
 
 ---
 
+### OpenAPI
+
+`openapi.json` describes every endpoint and is served at `https://libapi.vercel.app/openapi.json`. The documentation site is generated from it, so update it together with the routes; `test/openapi.test.js` checks parameters and fields against the code. All errors, including unknown routes, are JSON.
+
+### Get One Exercise
+
+```http
+GET /api/exercises/{id}
+```
+
+Returns a single exercise as an object. Accepts `lang` and `fields`. An unknown ID returns HTTP `404` with the closest match in `availableOptions`.
+
+```bash
+curl "https://libapi.vercel.app/api/exercises/Barbell_Squat?lang=en&fields=name,primaryMuscles"
+```
+
 ### Search Exercises
 
 ```http
@@ -205,6 +223,8 @@ import scripts in other processes become visible through expiration.
 Results are ordered by relevance. `total` is the number of matches available in the selected language; a page past the last match returns an empty `exercises` array. `page` and `limit` follow the same validation rules as the exercise list.
 
 > **Behavior change:** search previously returned every match and ignored `page` and `limit`. It now returns at most 50 results by default (100 with `limit=100`).
+
+Search accepts the same localized filters as the list (`force`, `level`, `mechanic`, `equipment`, `category`, `primaryMuscles`, `secondaryMuscles`), and `total` counts only the filtered matches. Before 2.4.0 these parameters were ignored; invalid values now return HTTP `400`.
 
 **Example:**
 ```bash
