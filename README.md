@@ -70,6 +70,21 @@ To check the cache in production, call the same address twice and read `X-Vercel
 
 The server connects to MongoDB on the first request that needs it and shares that connection. A failed attempt is repeated once within the same request; if the database is still unavailable, the answer is `503` with `Retry-After`, and the next request tries again. Images, `/api/ping` and `/openapi.json` do not use the database.
 
+## Photo Storage
+
+Photos are files of this repository. They can also be served from Cloudflare R2 (bucket `musclelib-assets`), so their bytes do not go through Vercel. With `MEDIA_URL` set, both photo addresses (`/exercises/{id}/{index}.jpg` and `/api/exercises/{id}/{index}.jpg`) answer `302` to `{MEDIA_URL}/exercises/v1/{id}/{index}.jpg`. Without it, nothing changes.
+
+1. **Public address:** in Cloudflare, connect a custom domain to the bucket. `r2.dev` addresses are rate limited and meant for testing only.
+2. **CORS:** in the bucket settings, allow every origin to read:
+   ```json
+   [{ "AllowedOrigins": ["*"], "AllowedMethods": ["GET", "HEAD"], "MaxAgeSeconds": 86400 }]
+   ```
+3. **Upload key:** create an R2 token with *Object Read & Write* for this bucket only. In the GitHub repository, save the secrets `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`, and the variable `MEDIA_URL`.
+4. **Copy:** run **Upload photos to R2** in the Actions tab. It skips what is already there, deletes nothing, and compares all photos with the public address at the end.
+5. **Switch:** when it passes, set `MEDIA_URL` in the Vercel project and redeploy. To go back, remove it and redeploy.
+
+Files under `v1` are cached for one year and never change. To replace photos, change `MEDIA_PREFIX` in `api/media.js` to the next version and run the upload again. Keep the photos in the repository until production has been verified.
+
 ## API Endpoints
 
 ### Health Check

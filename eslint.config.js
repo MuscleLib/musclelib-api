@@ -2,6 +2,7 @@ const js = require("@eslint/js");
 const prettier = require("eslint-config-prettier");
 
 const nodeGlobals = {
+  AbortSignal: "readonly",
   __dirname: "readonly",
   Buffer: "readonly",
   console: "readonly",

@@ -1,11 +1,9 @@
 const fs = require("fs");
-const path = require("path");
 
 const { setImageCache } = require("../../httpCache");
+const { IMAGES_DIRECTORY, findImage, redirectToMedia } = require("../../media");
 const suggestExerciseId = require("../../suggestExerciseId");
 const { errorMessages, getHeaderLanguage } = require("./shared");
-
-const IMAGES_DIRECTORY = path.join(__dirname, "../../../exercises");
 
 // Every exercise has a folder named after its ID. The files only change with a deploy.
 const exerciseIds = new Set(
@@ -26,12 +24,12 @@ module.exports = (req, res) => {
     });
   }
 
-  // Digits only, so the address can never leave the folder of the exercise.
-  const imagePath = path.join(IMAGES_DIRECTORY, exerciseName, `${imageIndex}.jpg`);
-  if (!/^\d+$/.test(imageIndex) || !fs.existsSync(imagePath)) {
+  const imagePath = findImage(exerciseName, imageIndex);
+  if (!imagePath) {
     return res.status(400).json({ message: errorMessages.notFoundImage[lang] });
   }
 
+  if (redirectToMedia(res, exerciseName, imageIndex)) return;
   setImageCache(res);
   res.sendFile(imagePath);
 };

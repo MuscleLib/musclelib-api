@@ -1,4 +1,3 @@
-const path = require("path");
 const express = require("express");
 const dns = require("dns");
 const mongoose = require("mongoose");
@@ -14,6 +13,7 @@ const { logInternalError } = require("../api/routes/exercises/shared");
 const { getDocsUrl } = require("../api/docsUrl");
 const { errorHandler, notFoundHandler } = require("../api/errorHandlers");
 const { setImageCache } = require("../api/httpCache");
+const { IMAGES_DIRECTORY, mediaRedirect } = require("../api/media");
 
 const DOCS_URL = getDocsUrl();
 const dnsServersRaw = process.env.DNS_SERVERS;
@@ -39,7 +39,7 @@ if (hasCustomDns) {
 
 app.use(cors({ exposedHeaders: ["X-Total-Count"] }));
 app.use(express.json());
-app.use("/exercises", express.static(path.resolve(__dirname, "../exercises"), {
+app.use("/exercises", mediaRedirect, express.static(IMAGES_DIRECTORY, {
   setHeaders: (res, filePath) => {
     if (filePath.endsWith(".jpg")) setImageCache(res);
   },
