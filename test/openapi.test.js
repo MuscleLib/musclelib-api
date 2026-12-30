@@ -1,6 +1,7 @@
 const openApi = require("../openapi.json");
 const { version } = require("../package.json");
-const router = require("../api/exerciseRoutes");
+const exerciseRoutes = require("../api/exerciseRoutes");
+const imageRoutes = require("../api/imageRoutes");
 const { filterableFields, validFields, validListParameters } = require("../api/routes/exercises/shared");
 
 const parameterNames = (path) =>
@@ -13,7 +14,7 @@ describe("OpenAPI document", () => {
     const documented = Object.keys(openApi.paths)
       .filter((path) => path.startsWith("/api/exercises"))
       .map((path) => path.replace("/api/exercises", "").replace(/\{[^}]+\}/g, "{}") || "/");
-    const registered = router.stack
+    const registered = [...exerciseRoutes.stack, ...imageRoutes.stack]
       .filter(({ route }) => route)
       .map(({ route }) => route.path.replace(/:\w+/g, "{}"));
     expect(documented.sort()).toEqual(registered.sort());

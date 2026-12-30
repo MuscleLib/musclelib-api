@@ -1,11 +1,11 @@
 const express = require("express");
 const request = require("supertest");
 
-const fs = require("fs");
 const mongoose = require("mongoose");
 const Exercise = require("../../api/Exercise");
 const exerciseRoutes = require("../../api/exerciseRoutes");
-const { buildExercise, exercisesFixture } = require("../fixtures/exercises.fixture");
+const imageRoutes = require("../../api/imageRoutes");
+const { buildExercise } = require("../fixtures/exercises.fixture");
 
 jest.mock("../../api/translationCache");
 const { getTranslations } = require("../../api/translationCache");
@@ -48,22 +48,19 @@ describe("exercise routes", () => {
   let app;
   let originalFind;
   let originalFindOne;
-  let originalExistsSync;
 
   beforeAll(() => {
     app = express();
     app.use(express.json());
-    app.use("/api/exercises", exerciseRoutes);
+    app.use("/api/exercises", imageRoutes, exerciseRoutes);
 
     originalFind = Exercise.find;
     originalFindOne = Exercise.findOne;
-    originalExistsSync = fs.existsSync;
   });
 
   afterAll(() => {
     Exercise.find = originalFind;
     Exercise.findOne = originalFindOne;
-    fs.existsSync = originalExistsSync;
   });
 
   const seedStubs = () => {
@@ -249,11 +246,7 @@ describe("exercise routes", () => {
   });
 
   it("returns 400 when image is missing", async () => {
-    seedStubs();
-    fs.existsSync = () => false;
-    const response = await request(app).get(
-      "/api/exercises/Plyo_Kettlebell_Pushups/0.jpg"
-    );
+    const response = await request(app).get("/api/exercises/Barbell_Squat/9.jpg");
     expect(response.status).toBe(400);
     expect(response.body.message).toBe(
       "image not found in the database, check the name and try again"
@@ -261,15 +254,10 @@ describe("exercise routes", () => {
   });
 
   it("returns a suggested exercise id when the image exercise is not found", async () => {
-    Exercise.findOne = () => createFindOneStub(null);
-    Exercise.find = jest.fn(() => ({
-      lean: jest.fn().mockResolvedValue(exercisesFixture),
-    }));
-
-    const response = await request(app).get("/api/exercises/barbell_not_found/0.jpg");
+    const response = await request(app).get("/api/exercises/barbell_squatt/0.jpg");
 
     expect(response.status).toBe(400);
     expect(response.body.message).toContain("exerciseName");
-    expect(response.body.availableOptions).toEqual(["Barbell_Rollout_from_Bench"]);
+    expect(response.body.availableOptions).toEqual(["Barbell_Squat"]);
   });
 });

@@ -1,6 +1,6 @@
 {
     "name": "musclelib-api",
-    "version": "2.4.0",
+    "version": "2.4.1",
     "description": "MuscleLib API is a RESTful API for searching exercises, with support for multiple languages and pagination. It was built using Node.js and Express.js, and it uses a MongoDB database.",
     "main": "server/start.js",
     "scripts": {
@@ -32,18 +32,11 @@
         "multilanguage"
     ],
     "dependencies": {
-        "axios": "^1.16.1",
-        "body-parser": "^2.2.2",
-        "bootstrap-icons": "^1.13.1",
         "cors": "^2.8.6",
         "dotenv": "^17.4.2",
         "express": "^5.2.1",
         "fuse.js": "^7.3.0",
-        "mongoose": "^9.6.2",
-        "nodemon": "^3.1.14",
-        "path": "^0.12.7",
-        "swagger-ui-express": "^5.0.1",
-        "walk-up-path": "^4.0.0"
+        "mongoose": "^9.6.2"
     },
     "engines": {
         "node": ">=20 <25"
@@ -54,6 +47,7 @@
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-prettier": "^5.5.5",
         "jest": "^30.4.2",
+        "nodemon": "^3.1.15",
         "prettier": "^3.8.3",
         "supertest": "^7.2.2"
     },

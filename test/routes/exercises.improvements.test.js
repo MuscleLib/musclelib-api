@@ -5,6 +5,7 @@ const request = require("supertest");
 
 const Exercise = require("../../api/Exercise");
 const exerciseRoutes = require("../../api/exerciseRoutes");
+const imageRoutes = require("../../api/imageRoutes");
 const { DATA_CACHE_CONTROL, IMAGE_CACHE_CONTROL } = require("../../api/httpCache");
 const { resetSearchIndex } = require("../../api/searchIndexCache");
 const missingInstructions = require("../../api/missingInstructions");
@@ -14,7 +15,7 @@ jest.mock("../../api/translationCache");
 const { getTranslations } = require("../../api/translationCache");
 
 const app = express();
-app.use("/api/exercises", exerciseRoutes);
+app.use("/api/exercises", imageRoutes, exerciseRoutes);
 const get = (url) => request(app).get(`/api/exercises${url}`);
 
 const catalog = Array.from({ length: 120 }, (_, index) => ({
@@ -82,12 +83,18 @@ describe("CDN cache", () => {
   });
 
   it("stores images", async () => {
-    jest.spyOn(Exercise, "findOne").mockReturnValue({
-      lean: jest.fn().mockResolvedValue({ id: "Body_Tricep_Press" }),
-    });
     const response = await get("/Body_Tricep_Press/1.jpg");
     expect(response.status).toBe(200);
     expect(response.headers["cache-control"]).toBe(IMAGE_CACHE_CONTROL);
+  });
+});
+
+describe("conditional requests", () => {
+  it("answers 304 while the data is the same, and 200 for another language", async () => {
+    const { headers } = await get("?lang=pt&limit=1");
+    const repeat = (url) => get(url).set("If-None-Match", headers.etag);
+    expect((await repeat("?lang=pt&limit=1")).status).toBe(304);
+    expect((await repeat("?lang=en&limit=1")).status).toBe(200);
   });
 });
 
