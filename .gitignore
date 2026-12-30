@@ -132,3 +132,6 @@ dist
 
 # Claude AI
 .claude
+
+# Local database backups
+backups/

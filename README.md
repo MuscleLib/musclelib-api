@@ -329,6 +329,18 @@ GET /docs
 
 Redirects to the external API documentation site.
 
+## Brazilian Portuguese Revision
+
+`scripts/apply-pt-br-revision.js` replaces European Portuguese and literally translated texts in `name.pt` and `instructions.pt` with the reviewed versions in `scripts/data/pt-br-revision.json`. It reads `MONGODB_URI` and `MONGODB_NAME` from `.env`.
+
+```bash
+node scripts/apply-pt-br-revision.js            # simulate, no writes
+node scripts/apply-pt-br-revision.js --apply    # back up to backups/, then write
+node scripts/apply-pt-br-revision.js --restore backups/<file>.json --apply    # undo
+```
+
+Texts edited since the review are skipped and listed. Running it again is safe.
+
 ## Integration Tests with MongoDB
 
 The real-database list tests are opt-in and require a running test MongoDB server. They do not read the application's `.env`. In PowerShell:
