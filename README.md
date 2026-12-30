@@ -43,7 +43,7 @@ https://libapi.vercel.app
 
 ## Local Development
 
-The application loads environment variables from `.env`. At minimum, configure `PORT`, `MONGODB_URI`, `MONGODB_NAME`, and `DOCS` before starting the server. Example local port configuration:
+The application loads environment variables from `.env`. At minimum, configure `PORT`, `MONGODB_URI`, and `MONGODB_NAME` before starting the server. `DOCS` (or `DOCS_BASE`) optionally overrides the documentation URL used by `/` and `/docs`; the default is `https://musclelib-docs.vercel.app`. Example local port configuration:
 
 ```dotenv
 PORT=5000
@@ -55,6 +55,12 @@ Install dependencies and start the development server:
 npm ci
 npm run dev
 ```
+
+## Caching
+
+Successful list, search, and filter responses with an explicit `lang` are cached by the CDN for one hour (`s-maxage=3600`) and may be served stale while they are refreshed. Requests without `lang` depend on `Accept-Language`, so they are not stored by the CDN: **send `lang` for faster responses**. Images are cached for 30 days on the CDN and one day in browsers. Errors are never cached.
+
+These times are added to the in-memory cache times described below. After changing data directly in MongoDB, purge the CDN cache (or redeploy) to publish it immediately.
 
 ## API Endpoints
 
@@ -98,6 +104,8 @@ Filters and pagination run in MongoDB; only the requested page is loaded for loc
 | `id` | `string` | — | Exact stored exercise ID |
 
 The seven localized filters (`force`, `level`, `mechanic`, `equipment`, `category`, `primaryMuscles`, and `secondaryMuscles`) accept a single value in the selected language, as returned by `/api/exercises/filters`. A display label shared by multiple stored slugs matches all of them. Multiple filters are combined with AND; muscle filters match any element of the respective stored muscle array. Invalid localized values return HTTP 400 with `avaliableOptions`. `id` matches a single stored exercise ID exactly.
+
+Some Portuguese labels were corrected: `trapézio` (was `armadilhas`), `abdutores` (was `raptores`), `panturrilhas` (was `vitelos`), `strongman` (was `homem forte`), `powerlifting` (was `levantamento de peso`), and `barra W` (was `barra de enrolar e-z`). Filters with `lang=pt` still accept the previous labels; responses and `/filters` return only the corrected ones.
 
 For compatibility with callers written before `mechanic` was localized, `mechanic` also accepts its stored slug in any language (for example, `?lang=pt&mechanic=compound`); the stored slugs are the English labels `compound` and `isolation`. A label in the selected language takes precedence over a slug. The other localized filters accept only labels in the selected language.
 
@@ -189,17 +197,26 @@ import scripts in other processes become visible through expiration.
 | Parameter | Type | Default | Description |
 |---|---|---|---|
 | `query` | `string` | **required** | Search term |
+| `page` | `integer` | `0` | Page number (zero-indexed) |
+| `limit` | `integer` | `50` | Items per page, from 1 to 100 |
 | `lang` | `string` | `Accept-Language` or `"en"` | Language |
 | `fields` | `string` | all fields | Comma-separated fields to return |
 
+Results are ordered by relevance. `total` is the number of matches available in the selected language; a page past the last match returns an empty `exercises` array. `page` and `limit` follow the same validation rules as the exercise list.
+
+> **Behavior change:** search previously returned every match and ignored `page` and `limit`. It now returns at most 50 results by default (100 with `limit=100`).
+
 **Example:**
 ```bash
-curl "https://libapi.vercel.app/api/exercises/search?query=squat&lang=en"
+curl "https://libapi.vercel.app/api/exercises/search?query=squat&lang=en&limit=1"
 ```
 
 **Response (200):**
 ```json
 {
+  "total": 107,
+  "page": 0,
+  "limit": 1,
   "exercises": [
     {
       "_id": "677471841533c77a3a55b4ff",
@@ -311,6 +328,18 @@ GET /docs
 ```
 
 Redirects to the external API documentation site.
+
+## Brazilian Portuguese Revision
+
+`scripts/apply-pt-br-revision.js` replaces European Portuguese and literally translated texts in `name.pt` and `instructions.pt` with the reviewed versions in `scripts/data/pt-br-revision.json`. It reads `MONGODB_URI` and `MONGODB_NAME` from `.env`.
+
+```bash
+node scripts/apply-pt-br-revision.js            # simulate, no writes
+node scripts/apply-pt-br-revision.js --apply    # back up to backups/, then write
+node scripts/apply-pt-br-revision.js --restore backups/<file>.json --apply    # undo
+```
+
+Texts edited since the review are skipped and listed. Running it again is safe.
 
 ## Integration Tests with MongoDB
 

@@ -1,3 +1,4 @@
+const { setDataCache } = require("../../httpCache");
 const Translation = require("../../Translation");
 const { localizeTranslation } = require("../../spanishVocabulary");
 
@@ -30,6 +31,7 @@ module.exports = async (req, res) => {
     const equipment = await getTranslationValues("equipment_translations", lang);
     const muscles = await getTranslationValues("muscle_translations", lang);
 
+    setDataCache(req, res);
     res.json({
       force,
       level,

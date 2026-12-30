@@ -3,6 +3,7 @@ const path = require("path");
 
 const Fuse = require("fuse.js");
 const Exercise = require("../../Exercise");
+const { setImageCache } = require("../../httpCache");
 const { errorMessages, getHeaderLanguage, logInternalError, supportedLanguages } = require("./shared");
 
 module.exports = async (req, res) => {
@@ -42,6 +43,7 @@ module.exports = async (req, res) => {
       });
     }
 
+    setImageCache(res);
     res.sendFile(imagePath);
   } catch (err) {
     logInternalError("[exercise-image] Failed to fetch image", err);
