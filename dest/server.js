@@ -8,8 +8,10 @@ require("dotenv").config();
 
 const exerciseRoutes = require("../api/exerciseRoutes");
 const Exercise = require("../api/Exercise");
+const { getDocsUrl } = require("../api/docsUrl");
+const { setImageCache } = require("../api/httpCache");
 
-const DOCS_BASE = process.env.DOCS
+const DOCS_URL = getDocsUrl();
 const dbURI = process.env.MONGODB_URI;
 const dbName = process.env.MONGODB_NAME;
 const dnsServersRaw = process.env.DNS_SERVERS;
@@ -88,7 +90,11 @@ app.use((req, res, next) => {
 
 app.use(cors());
 app.use(express.json());
-app.use("/exercises", express.static(path.resolve(__dirname, "../exercises")));
+app.use("/exercises", express.static(path.resolve(__dirname, "../exercises"), {
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith(".jpg")) setImageCache(res);
+  },
+}));
 app.use("/api/exercises", exerciseRoutes);
 
 // Endpoint para contar exercícios e imagens
@@ -109,10 +115,10 @@ app.get("/api/ping", (req, res) => {
 });
 
 // Rota principal 
-app.get("/", (req, res) => res.redirect(302, `${DOCS_BASE}/`));
+app.get("/", (req, res) => res.redirect(302, DOCS_URL));
 
 // Rota para a documentação
-app.get("/docs", (req, res) => res.redirect(302, `${DOCS_BASE}/`));
+app.get("/docs", (req, res) => res.redirect(302, DOCS_URL));
 
 
 /*

@@ -1,6 +1,8 @@
 const fs = require("fs");
 const path = require("path");
 
+const missingInstructions = require("../../missingInstructions");
+
 const maxLimit = 100;
 const maxPaginationValue = Number.MAX_SAFE_INTEGER;
 
@@ -423,7 +425,21 @@ const getSourceExercise = (exerciseId) => {
   }
 };
 
-const normalizeExerciseData = (exercise) => {
+// Only fills a list that was loaded and is empty in every language.
+const fillMissingInstructions = (exercise) => {
+  const { id, instructions } = exercise;
+  if (!instructions || !Object.hasOwn(missingInstructions, id)) return exercise;
+
+  const lists = Array.isArray(instructions)
+    ? [instructions]
+    : supportedLanguages.map((lang) => instructions[lang]);
+  if (lists.some((list) => list?.length > 0)) return exercise;
+
+  return { ...exercise, instructions: missingInstructions[id] };
+};
+
+const normalizeExerciseData = (storedExercise) => {
+  const exercise = fillMissingInstructions(storedExercise);
   const sourceExercise = getSourceExercise(exercise.id);
 
   if (!sourceExercise) {

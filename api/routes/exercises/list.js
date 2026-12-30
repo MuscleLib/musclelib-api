@@ -1,4 +1,6 @@
 const Exercise = require("../../Exercise");
+const { setDataCache } = require("../../httpCache");
+const { findSlugByLegacyLabel } = require("../../portugueseVocabulary");
 const { getTranslations } = require("../../translationCache");
 
 const {
@@ -35,6 +37,10 @@ const SLUG_FALLBACK_FIELDS = new Set(["mechanic"]);
 const findFilterSlugs = (translations, field, value, lang) => {
   const collection = FILTERABLE_FIELD_TO_COLLECTION[field];
   const slugs = findSlugsByLocalizedValue(translations, collection, value, lang);
+  if (slugs.length === 0 && lang === "pt") {
+    const legacySlug = findSlugByLegacyLabel(collection, value);
+    if (legacySlug) return [legacySlug];
+  }
   if (slugs.length > 0 || !SLUG_FALLBACK_FIELDS.has(field) || typeof value !== "string") {
     return slugs;
   }
@@ -105,6 +111,7 @@ module.exports = async (req, res) => {
       return res.status(404).json({ message: errorMessages.noResults[lang] });
     }
 
+    setDataCache(req, res);
     res.json(
       exercises.map((exercise) =>
         serializeExercise(hydrateExercise(exercise, translations), lang, fields),

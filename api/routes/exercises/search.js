@@ -1,9 +1,11 @@
+const { setDataCache } = require("../../httpCache");
 const { getSearchIndex } = require("../../searchIndexCache");
 const {
   buildImagePaths,
   errorMessages,
   parseFields,
   parseLanguage,
+  parsePagination,
   serializeExercise,
   logInternalError,
 } = require("./shared");
@@ -21,6 +23,12 @@ module.exports = async (req, res) => {
   }
 
   const { fields } = parsedFields;
+  const parsedPagination = parsePagination(req.query.page, req.query.limit, lang);
+  if (parsedPagination.error) {
+    return res.status(parsedPagination.error.status).json(parsedPagination.error.body);
+  }
+
+  const { page, limit } = parsedPagination;
   const { query } = req.query;
 
   if (!query) {
@@ -46,13 +54,14 @@ module.exports = async (req, res) => {
       });
     }
 
-    const matchedExercises = filteredResults.map((result) =>
+    const matchedExercises = filteredResults.slice(page * limit, (page + 1) * limit).map((result) =>
       serializeExercise(result.item, lang, fields, {
         imageFormatter: (exercise) => buildImagePaths(exercise.id),
       }),
     );
 
-    res.json({ exercises: matchedExercises });
+    setDataCache(req, res);
+    res.json({ total: filteredResults.length, page, limit, exercises: matchedExercises });
   } catch (err) {
     logInternalError("[exercise-search] Failed to search exercises", err);
     res.status(500).json({
