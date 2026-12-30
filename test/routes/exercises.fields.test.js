@@ -21,6 +21,7 @@ describe("exercise request fields validation", () => {
 
   beforeEach(() => {
     resetCache();
+    jest.spyOn(Exercise, "countDocuments").mockResolvedValue(1);
     jest.spyOn(Exercise, "find").mockReturnValue({
       sort() { return this; },
       select() { return this; },

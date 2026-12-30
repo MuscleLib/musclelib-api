@@ -99,7 +99,8 @@ describeMongoDB("exercise list against real MongoDB", () => {
     });
     client.on("commandSucceeded", (event) => {
       const cursor = event.reply.cursor;
-      if (cursor?.ns === `${testDatabaseName}.exercises`) {
+      // The count for X-Total-Count is an aggregate that returns no exercises.
+      if (event.commandName !== "aggregate" && cursor?.ns === `${testDatabaseName}.exercises`) {
         transferredDocuments += (cursor.firstBatch || cursor.nextBatch || [])
           .length;
       }
@@ -263,6 +264,7 @@ describeMongoDB("exercise list against real MongoDB", () => {
       documents.slice(0, 50).map((exercise) => exercise.id),
     );
     expect(transferredDocuments).toBe(50);
+    expect(response.headers["x-total-count"]).toBe(String(documents.length));
     expect(commands[0].limit).toBe(50);
     expect(catalogCount).toBeGreaterThan(800);
   });

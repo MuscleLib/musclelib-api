@@ -53,6 +53,7 @@ describe("exercise list database filtering and pagination", () => {
       limit: jest.fn().mockReturnThis(),
       lean: jest.fn().mockResolvedValue([buildExercise()]),
     };
+    jest.spyOn(Exercise, "countDocuments").mockResolvedValue(1);
     jest.spyOn(Exercise, "find").mockReturnValue(query);
   });
   afterEach(() => jest.restoreAllMocks());
@@ -229,11 +230,13 @@ describe("exercise list database filtering and pagination", () => {
           .get("/api/exercises")
           .query({ lang, mechanic });
         expect(response.status).toBe(400);
+        const options = Object.values(translations.mechanic_translations)
+          .map((labels) => labels[lang])
+          .sort((a, b) => a.localeCompare(b));
         expect(response.body).toEqual({
           message: errorMessages.invalidValue[lang].replace("${key}", "mechanic"),
-          avaliableOptions: Object.values(translations.mechanic_translations)
-            .map((labels) => labels[lang])
-            .sort((a, b) => a.localeCompare(b)),
+          availableOptions: options,
+          avaliableOptions: options,
         });
       }
       expect(Exercise.find).not.toHaveBeenCalled();

@@ -71,6 +71,7 @@ describe("exercise routes", () => {
     getTranslations.mockResolvedValue(buildTranslations());
     Exercise.findOne = () => createFindOneStub(exercise);
     Exercise.find = () => createFindStub(exercise);
+    jest.spyOn(Exercise, "countDocuments").mockResolvedValue(1);
   };
 
   it("returns 400 for an invalid language in list endpoint", async () => {

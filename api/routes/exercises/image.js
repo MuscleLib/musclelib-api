@@ -1,9 +1,9 @@
 const fs = require("fs");
 const path = require("path");
 
-const Fuse = require("fuse.js");
 const Exercise = require("../../Exercise");
 const { setImageCache } = require("../../httpCache");
+const suggestExerciseId = require("../../suggestExerciseId");
 const { errorMessages, getHeaderLanguage, logInternalError, supportedLanguages } = require("./shared");
 
 module.exports = async (req, res) => {
@@ -16,13 +16,7 @@ module.exports = async (req, res) => {
     const exercise = await Exercise.findOne({ id: exerciseName }).lean();
 
     if (!exercise) {
-      const allExercises = await Exercise.find().lean();
-      const fuse = new Fuse(allExercises, {
-        keys: ["id"],
-        threshold: 0.4,
-      });
-      const suggestionResult = fuse.search(exerciseName, { limit: 1 });
-      const suggestion = suggestionResult.length > 0 ? suggestionResult[0].item.id : null;
+      const suggestion = await suggestExerciseId(exerciseName);
 
       return res.status(400).json({
         message: errorMessages.invalidValue[lang].replace("${key}", "exerciseName"),

@@ -1,0 +1,779 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MuscleLib API",
+    "version": "2.4.0",
+    "description": "Free exercise catalog in English, Portuguese and Spanish. No API key required.",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://libapi.vercel.app"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/api/exercises": {
+      "get": {
+        "operationId": "listExercises",
+        "summary": "List exercises",
+        "description": "Paginated list of exercises. Filters are combined with AND. Parameters not listed here return 400.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/lang"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/fields"
+          },
+          {
+            "$ref": "#/components/parameters/force"
+          },
+          {
+            "$ref": "#/components/parameters/level"
+          },
+          {
+            "$ref": "#/components/parameters/mechanic"
+          },
+          {
+            "$ref": "#/components/parameters/equipment"
+          },
+          {
+            "$ref": "#/components/parameters/category"
+          },
+          {
+            "$ref": "#/components/parameters/primaryMuscles"
+          },
+          {
+            "$ref": "#/components/parameters/secondaryMuscles"
+          },
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Exercises on the requested page.",
+            "headers": {
+              "X-Total-Count": {
+                "description": "Number of exercises that match the filters, on all pages.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Exercise"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No exercises on the requested page.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exercises/{exerciseId}": {
+      "get": {
+        "operationId": "getExercise",
+        "summary": "Get an exercise",
+        "description": "A single exercise by its ID.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/exerciseId"
+          },
+          {
+            "$ref": "#/components/parameters/lang"
+          },
+          {
+            "$ref": "#/components/parameters/fields"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The exercise.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Exercise"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Exercise not found. availableOptions suggests the closest ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exercises/search": {
+      "get": {
+        "operationId": "searchExercises",
+        "summary": "Search exercises",
+        "description": "Fuzzy search by name, ordered by relevance. Accepts the same filters as the list.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/query"
+          },
+          {
+            "$ref": "#/components/parameters/lang"
+          },
+          {
+            "$ref": "#/components/parameters/page"
+          },
+          {
+            "$ref": "#/components/parameters/limit"
+          },
+          {
+            "$ref": "#/components/parameters/fields"
+          },
+          {
+            "$ref": "#/components/parameters/force"
+          },
+          {
+            "$ref": "#/components/parameters/level"
+          },
+          {
+            "$ref": "#/components/parameters/mechanic"
+          },
+          {
+            "$ref": "#/components/parameters/equipment"
+          },
+          {
+            "$ref": "#/components/parameters/category"
+          },
+          {
+            "$ref": "#/components/parameters/primaryMuscles"
+          },
+          {
+            "$ref": "#/components/parameters/secondaryMuscles"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching exercises, or only a message when nothing matches the text.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SearchResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/NoMatches"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exercises/filters": {
+      "get": {
+        "operationId": "listFilters",
+        "summary": "List filter values",
+        "description": "Every value accepted by the filters, in the selected language.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/lang"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Values by filter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Filters"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/exercises/{exerciseId}/{imageIndex}.jpg": {
+      "get": {
+        "operationId": "getExerciseImage",
+        "summary": "Get an exercise image",
+        "description": "Each exercise has two images: 0 (start) and 1 (end of the movement).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/exerciseId"
+          },
+          {
+            "$ref": "#/components/parameters/imageIndex"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "JPEG image.",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "image/jpeg"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown exercise or image. availableOptions suggests the closest ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stats": {
+      "get": {
+        "operationId": "getStats",
+        "summary": "Get catalog totals",
+        "description": "Number of exercises and images.",
+        "responses": {
+          "200": {
+            "description": "Totals.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stats"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ping": {
+      "get": {
+        "operationId": "ping",
+        "summary": "Check availability",
+        "description": "Answers pong when the API is running.",
+        "responses": {
+          "200": {
+            "description": "pong",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "const": "pong"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "lang": {
+        "name": "lang",
+        "in": "query",
+        "description": "Response language. Without it, the API uses Accept-Language and falls back to en.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "en",
+            "pt",
+            "es"
+          ],
+          "default": "en"
+        },
+        "example": "en"
+      },
+      "page": {
+        "name": "page",
+        "in": "query",
+        "description": "Page number, starting at 0.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
+        },
+        "example": 0
+      },
+      "limit": {
+        "name": "limit",
+        "in": "query",
+        "description": "Items per page.",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 50
+        },
+        "example": 2
+      },
+      "fields": {
+        "name": "fields",
+        "in": "query",
+        "description": "Comma-separated fields to return. _id and name are always included.",
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "force",
+              "level",
+              "mechanic",
+              "equipment",
+              "primaryMuscles",
+              "secondaryMuscles",
+              "instructions",
+              "category",
+              "images",
+              "name",
+              "id"
+            ]
+          }
+        },
+        "example": [
+          "name",
+          "primaryMuscles"
+        ],
+        "style": "form",
+        "explode": false
+      },
+      "id": {
+        "name": "id",
+        "in": "query",
+        "description": "Exact exercise ID.",
+        "schema": {
+          "type": "string"
+        },
+        "example": "Barbell_Squat"
+      },
+      "exerciseId": {
+        "name": "exerciseId",
+        "in": "path",
+        "description": "Exercise ID.",
+        "schema": {
+          "type": "string"
+        },
+        "required": true,
+        "example": "Barbell_Squat"
+      },
+      "imageIndex": {
+        "name": "imageIndex",
+        "in": "path",
+        "description": "Image number.",
+        "schema": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "required": true,
+        "example": 0
+      },
+      "query": {
+        "name": "query",
+        "in": "query",
+        "description": "Text to look for in exercise names. Tolerates typos.",
+        "schema": {
+          "type": "string"
+        },
+        "required": true,
+        "example": "squat"
+      },
+      "force": {
+        "name": "force",
+        "in": "query",
+        "description": "Force type. Accepts a value returned by /api/exercises/filters in the selected language.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "level": {
+        "name": "level",
+        "in": "query",
+        "description": "Difficulty level. Accepts a value returned by /api/exercises/filters in the selected language.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "mechanic": {
+        "name": "mechanic",
+        "in": "query",
+        "description": "Movement mechanic. Accepts a value returned by /api/exercises/filters in the selected language.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "equipment": {
+        "name": "equipment",
+        "in": "query",
+        "description": "Equipment. Accepts a value returned by /api/exercises/filters in the selected language.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "category": {
+        "name": "category",
+        "in": "query",
+        "description": "Exercise category. Accepts a value returned by /api/exercises/filters in the selected language.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "primaryMuscles": {
+        "name": "primaryMuscles",
+        "in": "query",
+        "description": "Primary muscle. Accepts a value returned by /api/exercises/filters in the selected language.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "secondaryMuscles": {
+        "name": "secondaryMuscles",
+        "in": "query",
+        "description": "Secondary muscle. Accepts a value returned by /api/exercises/filters in the selected language.",
+        "schema": {
+          "type": "string"
+        }
+      }
+    },
+    "schemas": {
+      "Exercise": {
+        "type": "object",
+        "required": [
+          "_id",
+          "name"
+        ],
+        "properties": {
+          "_id": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "force": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "level": {
+            "type": "string"
+          },
+          "mechanic": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "equipment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "primaryMuscles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "secondaryMuscles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "instructions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "string"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "SearchResult": {
+        "type": "object",
+        "required": [
+          "total",
+          "page",
+          "limit",
+          "exercises"
+        ],
+        "properties": {
+          "total": {
+            "type": "integer"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer"
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Exercise"
+            }
+          }
+        }
+      },
+      "NoMatches": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "Filters": {
+        "type": "object",
+        "required": [
+          "force",
+          "level",
+          "mechanic",
+          "equipment",
+          "category",
+          "primaryMuscles",
+          "secondaryMuscles"
+        ],
+        "properties": {
+          "force": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "level": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mechanic": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "equipment": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "primaryMuscles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "secondaryMuscles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Stats": {
+        "type": "object",
+        "required": [
+          "totalExercises",
+          "totalImages"
+        ],
+        "properties": {
+          "totalExercises": {
+            "type": "integer"
+          },
+          "totalImages": {
+            "type": "integer"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "invalidFields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "invalidParameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "availableOptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
