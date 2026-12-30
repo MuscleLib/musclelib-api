@@ -2,6 +2,7 @@ const js = require("@eslint/js");
 const prettier = require("eslint-config-prettier");
 
 const nodeGlobals = {
+  AbortSignal: "readonly",
   __dirname: "readonly",
   Buffer: "readonly",
   console: "readonly",
@@ -48,6 +49,15 @@ module.exports = [
     files: ["test/**/*.js", "**/*.test.js", "**/*.spec.js"],
     languageOptions: {
       globals: jestGlobals,
+    },
+  },
+  {
+    // Runs on Cloudflare, not on Node.js.
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      ecmaVersion: 2023,
+      sourceType: "module",
+      globals: { fetch: "readonly", Response: "readonly" },
     },
   },
   {
