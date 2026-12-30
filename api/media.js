@@ -20,6 +20,11 @@ const findImage = (exerciseId, imageIndex) => {
   return fs.existsSync(file) ? file : null;
 };
 
+const listImages = () =>
+  fs.readdirSync(IMAGES_DIRECTORY, { recursive: true })
+    .filter((file) => file.endsWith(".jpg"))
+    .map((file) => file.split(path.sep).join("/"));
+
 // Sends the visitor to the storage when MEDIA_URL is set. The API never reads the file from there.
 const redirectToMedia = (res, exerciseId, imageIndex) => {
   const mediaUrl = getMediaUrl();
@@ -44,5 +49,6 @@ const mediaRedirect = (req, res, next) => {
 };
 
 module.exports = {
-  IMAGES_DIRECTORY, MEDIA_PREFIX, REDIRECT_CACHE_CONTROL, findImage, getMediaUrl, mediaRedirect, redirectToMedia,
+  IMAGES_DIRECTORY, MEDIA_PREFIX, REDIRECT_CACHE_CONTROL, findImage, getMediaUrl,
+  listImages, mediaRedirect, redirectToMedia,
 };

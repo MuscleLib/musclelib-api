@@ -52,6 +52,15 @@ module.exports = [
     },
   },
   {
+    // Runs on Cloudflare, not on Node.js.
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      ecmaVersion: 2023,
+      sourceType: "module",
+      globals: { fetch: "readonly", Response: "readonly" },
+    },
+  },
+  {
     files: ["scripts/**/*.js"],
     languageOptions: {
       globals: mongoshGlobals,

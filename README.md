@@ -79,11 +79,18 @@ Photos are files of this repository. They can also be served from Cloudflare R2 
    ```json
    [{ "AllowedOrigins": ["*"], "AllowedMethods": ["GET", "HEAD"], "MaxAgeSeconds": 86400 }]
    ```
-3. **Upload key:** create an R2 token with *Object Read & Write* for this bucket only. In the GitHub repository, save the secrets `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`, and the variable `MEDIA_URL`.
-4. **Copy:** run **Upload photos to R2** in the Actions tab. It skips what is already there, deletes nothing, and compares all photos with the public address at the end.
+3. **Copy:** publish `scripts/media-copy-worker.mjs` as a temporary Worker with the R2 binding `PHOTOS` pointing to the bucket. No access key is needed. Then run it as many times as necessary; it skips what is already there and never deletes:
+   ```bash
+   WORKER_URL=https://<worker address> node scripts/upload-media.js
+   ```
+   Delete the Worker at the end.
+4. **Check:** compare all photos with the public address (size, type, cache and CORS):
+   ```bash
+   MEDIA_URL=https://<public address> node scripts/check-media.js
+   ```
 5. **Switch:** when it passes, set `MEDIA_URL` in the Vercel project and redeploy. To go back, remove it and redeploy.
 
-Files under `v1` are cached for one year and never change. To replace photos, change `MEDIA_PREFIX` in `api/media.js` to the next version and run the upload again. Keep the photos in the repository until production has been verified.
+Files under `v1` are cached for one year and never change. To replace photos, change `MEDIA_PREFIX` in `api/media.js` and `PREFIX` in the Worker to the next version and run the upload again. Keep the photos in the repository until production has been verified.
 
 ## API Endpoints
 

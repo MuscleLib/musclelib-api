@@ -2,15 +2,10 @@
 // Usage: MEDIA_URL=https://media.example.com node scripts/check-media.js
 const fs = require("fs");
 const path = require("path");
-const { IMAGES_DIRECTORY, MEDIA_PREFIX, getMediaUrl } = require("../api/media");
+const { IMAGES_DIRECTORY, MEDIA_PREFIX, getMediaUrl, listImages } = require("../api/media");
 
 const CONCURRENCY = 20;
 const mediaUrl = getMediaUrl();
-
-const listImages = () =>
-  fs.readdirSync(IMAGES_DIRECTORY, { recursive: true })
-    .filter((file) => file.endsWith(".jpg"))
-    .map((file) => file.split(path.sep).join("/"));
 
 const checkImage = async (image) => {
   const url = `${mediaUrl}/${MEDIA_PREFIX}/${image.split("/").map(encodeURIComponent).join("/")}`;
