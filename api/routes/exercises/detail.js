@@ -31,7 +31,8 @@ module.exports = async (req, res) => {
     ]);
 
     if (!exercise) {
-      const suggestion = await suggestExerciseId(exerciseId);
+      const exercises = await Exercise.find({}, { _id: 0, id: 1 }).lean();
+      const suggestion = suggestExerciseId(exerciseId, exercises.map(({ id }) => id));
       return res.status(404).json({
         message: errorMessages.exerciseNotFound[lang],
         availableOptions: suggestion ? [suggestion] : [],

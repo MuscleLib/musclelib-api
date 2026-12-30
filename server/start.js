@@ -1,5 +1,7 @@
-const path = require('path');
+const app = require("../dest/server");
 
-const serverPath = path.join(__dirname, '../dest/server.js');
+const PORT = process.env.PORT;
 
-require(serverPath)
+app.listen(PORT, () => {
+  console.log(`Servidor rodando na porta ${PORT}`);
+});

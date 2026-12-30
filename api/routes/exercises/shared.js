@@ -102,6 +102,11 @@ const errorMessages = {
     pt: "Exercício não encontrado.",
     es: "Ejercicio no encontrado.",
   },
+  databaseUnavailable: {
+    en: "The database is unavailable right now. Try again in a few seconds.",
+    pt: "O banco de dados está indisponível agora. Tente de novo em alguns segundos.",
+    es: "La base de datos no está disponible ahora. Inténtelo de nuevo en unos segundos.",
+  },
   routeNotFound: {
     en: "Route not found. See the documentation: https://musclelib-docs.vercel.app",
     pt: "Rota não encontrada. Consulte a documentação: https://musclelib-docs.vercel.app",

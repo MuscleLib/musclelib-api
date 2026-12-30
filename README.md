@@ -62,6 +62,14 @@ Successful list, search, and filter responses with an explicit `lang` are cached
 
 These times are added to the in-memory cache times described below. After changing data directly in MongoDB, purge the CDN cache (or redeploy) to publish it immediately.
 
+Repeated requests with the received `ETag` in `If-None-Match` get `304 Not Modified`, without a body.
+
+To check the cache in production, call the same address twice and read `X-Vercel-Cache`: `MISS` reached the API and `HIT` came from the CDN.
+
+## Database Connection
+
+The server connects to MongoDB on the first request that needs it and shares that connection. A failed attempt is repeated once within the same request; if the database is still unavailable, the answer is `503` with `Retry-After`, and the next request tries again. Images, `/api/ping` and `/openapi.json` do not use the database.
+
 ## API Endpoints
 
 ### Health Check
