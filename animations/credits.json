@@ -68,6 +68,9 @@
       "source": "open-exercises-3d",
       "originalId": "wger-1801"
     },
+    "Barbell_Glute_Bridge": {
+      "source": "musclelib"
+    },
     "Barbell_Hack_Squat": {
       "source": "open-exercises-3d",
       "originalId": "wger-43"
@@ -98,6 +101,9 @@
     "Barbell_Shrug": {
       "source": "open-exercises-3d",
       "originalId": "wger-571"
+    },
+    "Barbell_Shrug_Behind_The_Back": {
+      "source": "musclelib"
     },
     "Barbell_Side_Split_Squat": {
       "source": "open-exercises-3d",
@@ -248,6 +254,9 @@
     "Close-Grip_Barbell_Bench_Press": {
       "source": "open-exercises-3d",
       "originalId": "everkinetic-238"
+    },
+    "Close-Grip_EZ-Bar_Press": {
+      "source": "musclelib"
     },
     "Close-Grip_EZ_Bar_Curl": {
       "source": "open-exercises-3d",
@@ -400,6 +409,9 @@
     "Dumbbell_Rear_Lunge": {
       "source": "open-exercises-3d",
       "originalId": "wger-1651"
+    },
+    "Dumbbell_Scaption": {
+      "source": "musclelib"
     },
     "Dumbbell_Seated_One-Leg_Calf_Raise": {
       "source": "open-exercises-3d",
@@ -563,6 +575,12 @@
     "Incline_Inner_Biceps_Curl": {
       "source": "open-exercises-3d",
       "originalId": "everkinetic-981"
+    },
+    "Incline_Push-Up": {
+      "source": "musclelib"
+    },
+    "Incline_Push-Up_Wide": {
+      "source": "musclelib"
     },
     "Inverted_Row": {
       "source": "open-exercises-3d",
@@ -792,6 +810,9 @@
       "source": "open-exercises-3d",
       "originalId": "wger-475"
     },
+    "Push-Up_Wide": {
+      "source": "musclelib"
+    },
     "Push-Ups_-_Close_Triceps_Position": {
       "source": "open-exercises-3d",
       "originalId": "everkinetic-937"
@@ -998,6 +1019,9 @@
       "source": "open-exercises-3d",
       "originalId": "everkinetic-1008"
     },
+    "Standing_Dumbbell_Straight-Arm_Front_Delt_Raise_Above_Head": {
+      "source": "musclelib"
+    },
     "Standing_Dumbbell_Triceps_Extension": {
       "source": "open-exercises-3d",
       "originalId": "everkinetic-947"
@@ -1042,6 +1066,9 @@
       "source": "open-exercises-3d",
       "originalId": "everkinetic-950"
     },
+    "Standing_Palms-In_Dumbbell_Press": {
+      "source": "musclelib"
+    },
     "Standing_Towel_Triceps_Extension": {
       "source": "open-exercises-3d",
       "originalId": "everkinetic-951"
@@ -1050,6 +1077,9 @@
       "source": "musclelib"
     },
     "Stiff-Legged_Dumbbell_Deadlift": {
+      "source": "musclelib"
+    },
+    "Stiff_Leg_Barbell_Good_Morning": {
       "source": "musclelib"
     },
     "Straight-Arm_Dumbbell_Pullover": {
