@@ -69,6 +69,9 @@
       "source": "open-exercises-3d",
       "originalId": "wger-43"
     },
+    "Barbell_Hip_Thrust": {
+      "source": "musclelib"
+    },
     "Barbell_Incline_Bench_Press_-_Medium_Grip": {
       "source": "open-exercises-3d",
       "originalId": "wger-538"
@@ -688,6 +691,9 @@
       "source": "open-exercises-3d",
       "originalId": "wger-576"
     },
+    "One-Arm_Dumbbell_Row": {
+      "source": "musclelib"
+    },
     "One-Arm_Flat_Bench_Dumbbell_Flye": {
       "source": "open-exercises-3d",
       "originalId": "everkinetic-321"
@@ -735,6 +741,9 @@
     "Piriformis-SMR": {
       "source": "open-exercises-3d",
       "originalId": "wger-1859"
+    },
+    "Plank": {
+      "source": "musclelib"
     },
     "Plie_Dumbbell_Squat": {
       "source": "open-exercises-3d",
@@ -1086,6 +1095,9 @@
     "Wide-Grip_Decline_Barbell_Pullover": {
       "source": "open-exercises-3d",
       "originalId": "everkinetic-302"
+    },
+    "Wide-Grip_Lat_Pulldown": {
+      "source": "musclelib"
     },
     "Wide-Grip_Standing_Barbell_Curl": {
       "source": "open-exercises-3d",
