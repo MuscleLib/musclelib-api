@@ -328,6 +328,9 @@
       "source": "open-exercises-3d",
       "originalId": "everkinetic-263"
     },
+    "Dips_-_Triceps_Version": {
+      "source": "musclelib"
+    },
     "Donkey_Calf_Raises": {
       "source": "open-exercises-3d",
       "originalId": "everkinetic-1027"
@@ -807,6 +810,9 @@
       "source": "open-exercises-3d",
       "originalId": "wger-1290"
     },
+    "Reverse_Crunch": {
+      "source": "musclelib"
+    },
     "Reverse_Flyes": {
       "source": "open-exercises-3d",
       "originalId": "wger-828"
@@ -871,6 +877,9 @@
       "source": "open-exercises-3d",
       "originalId": "wger-1333"
     },
+    "Seated_Dumbbell_Press": {
+      "source": "musclelib"
+    },
     "Seated_Leg_Curl": {
       "source": "open-exercises-3d",
       "originalId": "everkinetic-474"
@@ -882,6 +891,9 @@
     "Seated_Palm-Up_Barbell_Wrist_Curl": {
       "source": "open-exercises-3d",
       "originalId": "wger-51"
+    },
+    "Seated_Side_Lateral_Raise": {
+      "source": "musclelib"
     },
     "Seated_Triceps_Press": {
       "source": "open-exercises-3d",
@@ -897,6 +909,9 @@
     "Single_Leg_Glute_Bridge": {
       "source": "open-exercises-3d",
       "originalId": "gw-single-leg-glute-bridge"
+    },
+    "Sit-Up": {
+      "source": "musclelib"
     },
     "Smith_Machine_Bench_Press": {
       "source": "open-exercises-3d",
@@ -958,6 +973,12 @@
       "source": "open-exercises-3d",
       "originalId": "wger-622"
     },
+    "Standing_Dumbbell_Calf_Raise": {
+      "source": "musclelib"
+    },
+    "Standing_Dumbbell_Press": {
+      "source": "musclelib"
+    },
     "Standing_Dumbbell_Reverse_Curl": {
       "source": "open-exercises-3d",
       "originalId": "everkinetic-1008"
@@ -1009,6 +1030,9 @@
     "Standing_Towel_Triceps_Extension": {
       "source": "open-exercises-3d",
       "originalId": "everkinetic-951"
+    },
+    "Stiff-Legged_Dumbbell_Deadlift": {
+      "source": "musclelib"
     },
     "Straight-Arm_Dumbbell_Pullover": {
       "source": "open-exercises-3d",
