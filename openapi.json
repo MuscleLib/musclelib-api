@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MuscleLib API",
-    "version": "2.5.1",
+    "version": "2.5.2",
     "description": "Free exercise catalog in English, Portuguese and Spanish. No API key required.",
     "license": {
       "name": "MIT",
