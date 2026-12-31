@@ -284,6 +284,9 @@
     "Crunches": {
       "source": "musclelib"
     },
+    "Dead_Bug": {
+      "source": "musclelib"
+    },
     "Decline_Barbell_Bench_Press": {
       "source": "open-exercises-3d",
       "originalId": "wger-185"
@@ -346,6 +349,9 @@
     "Dumbbell_Bench_Press": {
       "source": "open-exercises-3d",
       "originalId": "wger-75"
+    },
+    "Dumbbell_Bench_Press_with_Neutral_Grip": {
+      "source": "musclelib"
     },
     "Dumbbell_Bicep_Curl": {
       "source": "open-exercises-3d",
@@ -454,6 +460,9 @@
     "Flat_Bench_Lying_Leg_Raise": {
       "source": "open-exercises-3d",
       "originalId": "everkinetic-99"
+    },
+    "Floor_Press": {
+      "source": "musclelib"
     },
     "Front_Barbell_Squat": {
       "source": "open-exercises-3d",
@@ -825,6 +834,9 @@
       "source": "open-exercises-3d",
       "originalId": "everkinetic-938"
     },
+    "Reverse_Machine_Flyes": {
+      "source": "musclelib"
+    },
     "Reverse_Plate_Curls": {
       "source": "open-exercises-3d",
       "originalId": "everkinetic-991"
@@ -937,6 +949,9 @@
       "source": "open-exercises-3d",
       "originalId": "everkinetic-72"
     },
+    "Smith_Single-Leg_Split_Squat": {
+      "source": "musclelib"
+    },
     "Speed_Squats": {
       "source": "open-exercises-3d",
       "originalId": "everkinetic-903"
@@ -1031,6 +1046,9 @@
       "source": "open-exercises-3d",
       "originalId": "everkinetic-951"
     },
+    "Stiff-Legged_Barbell_Deadlift": {
+      "source": "musclelib"
+    },
     "Stiff-Legged_Dumbbell_Deadlift": {
       "source": "musclelib"
     },
@@ -1070,9 +1088,15 @@
       "source": "open-exercises-3d",
       "originalId": "everkinetic-906"
     },
+    "Trap_Bar_Deadlift": {
+      "source": "musclelib"
+    },
     "Tricep_Dumbbell_Kickback": {
       "source": "open-exercises-3d",
       "originalId": "wger-655"
+    },
+    "Triceps_Overhead_Extension_with_Rope": {
+      "source": "musclelib"
     },
     "Triceps_Pushdown": {
       "source": "open-exercises-3d",
