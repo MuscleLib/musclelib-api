@@ -1,15 +1,15 @@
-// Asks the Worker of scripts/media-copy-worker.mjs to copy every photo. Safe to repeat.
+// Asks the Worker of scripts/media-copy-worker.mjs to copy every photo and animation. Safe to repeat.
 // Usage: WORKER_URL=https://... node scripts/upload-media.js
-const { listImages } = require("../api/media");
+const { listAnimations, listImages } = require("../api/media");
 
 const BATCH_SIZE = 40;
 const ATTEMPTS = 3;
 
-const sendBatch = async (photos) => {
+const sendBatch = async (files) => {
   const response = await fetch(process.env.WORKER_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(photos),
+    body: JSON.stringify(files),
     signal: AbortSignal.timeout(60_000),
   });
   if (!response.ok) throw new Error(`Worker answered ${response.status}: ${(await response.text()).slice(0, 200)}`);
@@ -18,9 +18,12 @@ const sendBatch = async (photos) => {
 
 const run = async () => {
   if (!process.env.WORKER_URL) throw new Error("Set WORKER_URL.");
-  const photos = listImages();
+  const files = [
+    ...listAnimations().map((name) => `animations/${name}`),
+    ...listImages().map((name) => `exercises/${name}`),
+  ];
   const total = { copied: 0, skipped: 0 };
-  let pending = photos;
+  let pending = files;
 
   for (let attempt = 1; attempt <= ATTEMPTS && pending.length; attempt += 1) {
     const failed = [];
@@ -40,7 +43,7 @@ const run = async () => {
     pending = failed;
   }
 
-  console.log(`${photos.length} photos: ${total.copied} copied, ${total.skipped} already there, ${pending.length} failed.`);
+  console.log(`${files.length} files: ${total.copied} copied, ${total.skipped} already there, ${pending.length} failed.`);
   if (pending.length) process.exitCode = 1;
 };
 

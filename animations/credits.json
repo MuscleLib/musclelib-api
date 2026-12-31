@@ -1,0 +1,1111 @@
+{
+  "sources": {
+    "open-exercises-3d": {
+      "author": "open-exercises-3d (gym-week), adapted from Z-Anatomy (Gauthier Kervyn) and BodyParts3D, © The Database Center for Life Science",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceUrl": "https://github.com/yupipi93/open-exercises-3d"
+    },
+    "musclelib": {
+      "author": "MuscleLib, adapted from human-muscle-rig © 2026 Robin Neubauer and BodyParts3D, © The Database Center for Life Science",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://github.com/robin38n/human-muscle-rig"
+    }
+  },
+  "exercises": {
+    "Ab_Roller": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1573"
+    },
+    "Air_Bike": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1036"
+    },
+    "Alternate_Hammer_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1567"
+    },
+    "Alternate_Incline_Dumbbell_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-964"
+    },
+    "Ankle_Circles": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1022"
+    },
+    "Back_Flyes_-_With_Bands": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-96"
+    },
+    "Barbell_Ab_Rollout": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-41"
+    },
+    "Barbell_Ab_Rollout_-_On_Knees": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1038"
+    },
+    "Barbell_Bench_Press_-_Medium_Grip": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-73"
+    },
+    "Barbell_Curl": {
+      "source": "musclelib"
+    },
+    "Barbell_Curls_Lying_Against_An_Incline": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-965"
+    },
+    "Barbell_Deadlift": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-184"
+    },
+    "Barbell_Full_Squat": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1801"
+    },
+    "Barbell_Hack_Squat": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-43"
+    },
+    "Barbell_Incline_Bench_Press_-_Medium_Grip": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-538"
+    },
+    "Barbell_Lunge": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-459"
+    },
+    "Barbell_Rear_Delt_Row": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-126"
+    },
+    "Barbell_Seated_Calf_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1024"
+    },
+    "Barbell_Shoulder_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-566"
+    },
+    "Barbell_Shrug": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-571"
+    },
+    "Barbell_Side_Split_Squat": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-882"
+    },
+    "Barbell_Squat": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-485"
+    },
+    "Barbell_Squat_To_A_Bench": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-884"
+    },
+    "Barbell_Step_Ups": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-885"
+    },
+    "Barbell_Walking_Lunge": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-480"
+    },
+    "Bench_Dips": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-910"
+    },
+    "Bench_Press_-_Powerlifting": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-73"
+    },
+    "Bent-Arm_Barbell_Pullover": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-225"
+    },
+    "Bent-Arm_Dumbbell_Pullover": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-228"
+    },
+    "Bent-Knee_Hip_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1039"
+    },
+    "Bent_Over_Barbell_Row": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-83"
+    },
+    "Bent_Over_Dumbbell_Rear_Delt_Raise_With_Head_On_Bench": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-143"
+    },
+    "Bent_Over_Low-Pulley_Side_Lateral": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-87"
+    },
+    "Bent_Over_Two-Dumbbell_Row": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-81"
+    },
+    "Bicycling_Stationary": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1618"
+    },
+    "Bodyweight_Squat": {
+      "source": "musclelib"
+    },
+    "Butt_Lift_Bridge": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-265"
+    },
+    "Butterfly": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-135"
+    },
+    "Cable_Crossover": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-234"
+    },
+    "Cable_Hammer_Curls_-_Rope_Attachment": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-966"
+    },
+    "Cable_Hip_Adduction": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-886"
+    },
+    "Cable_Incline_Pushdown": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-911"
+    },
+    "Cable_Incline_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-912"
+    },
+    "Cable_Internal_Rotation": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-149"
+    },
+    "Cable_Lying_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-913"
+    },
+    "Cable_One_Arm_Tricep_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-803"
+    },
+    "Cable_Preacher_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-967"
+    },
+    "Cable_Rear_Delt_Fly": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-822"
+    },
+    "Cable_Seated_Crunch": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1040"
+    },
+    "Cable_Seated_Lateral_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-152"
+    },
+    "Cable_Shrugs": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-59"
+    },
+    "Calf_Press_On_The_Leg_Press_Machine": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-146"
+    },
+    "Calf_Raises_-_With_Bands": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1026"
+    },
+    "Calves-SMR": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1854"
+    },
+    "Chin-Up": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-152"
+    },
+    "Clean_and_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1901"
+    },
+    "Close-Grip_Barbell_Bench_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-238"
+    },
+    "Close-Grip_EZ_Bar_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-968"
+    },
+    "Close-Grip_Front_Lat_Pulldown": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-158"
+    },
+    "Close-Grip_Standing_Barbell_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-969"
+    },
+    "Concentration_Curls": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-202"
+    },
+    "Cross-Body_Crunch": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1041"
+    },
+    "Cross_Body_Hammer_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-971"
+    },
+    "Cross_Over_-_With_Bands": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-249"
+    },
+    "Crunch_-_Legs_On_Exercise_Ball": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1042"
+    },
+    "Decline_Barbell_Bench_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-185"
+    },
+    "Decline_Close-Grip_Bench_To_Skull_Crusher": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-916"
+    },
+    "Decline_Crunch": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1044"
+    },
+    "Decline_Dumbbell_Bench_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-186"
+    },
+    "Decline_Dumbbell_Flyes": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-260"
+    },
+    "Decline_Dumbbell_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-917"
+    },
+    "Decline_EZ_Bar_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-918"
+    },
+    "Decline_Oblique_Crunch": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1045"
+    },
+    "Decline_Push-Up": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1112"
+    },
+    "Dip_Machine": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-919"
+    },
+    "Dips_-_Chest_Version": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-263"
+    },
+    "Donkey_Calf_Raises": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1027"
+    },
+    "Drag_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-972"
+    },
+    "Dumbbell_Alternate_Bicep_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1192"
+    },
+    "Dumbbell_Bench_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-75"
+    },
+    "Dumbbell_Bicep_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-92"
+    },
+    "Dumbbell_Floor_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1084"
+    },
+    "Dumbbell_Flyes": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-238"
+    },
+    "Dumbbell_Incline_Row": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1283"
+    },
+    "Dumbbell_Lunges": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-462"
+    },
+    "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-164"
+    },
+    "Dumbbell_Lying_Rear_Lateral_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-109"
+    },
+    "Dumbbell_One-Arm_Shoulder_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-167"
+    },
+    "Dumbbell_One-Arm_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-921"
+    },
+    "Dumbbell_One-Arm_Upright_Row": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-170"
+    },
+    "Dumbbell_Prone_Incline_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-975"
+    },
+    "Dumbbell_Rear_Lunge": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1651"
+    },
+    "Dumbbell_Seated_One-Leg_Calf_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1028"
+    },
+    "Dumbbell_Shoulder_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-567"
+    },
+    "Dumbbell_Shrug": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-572"
+    },
+    "Dumbbell_Side_Bend": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1650"
+    },
+    "Dumbbell_Squat": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-881"
+    },
+    "Dumbbell_Squat_To_A_Bench": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-887"
+    },
+    "Dumbbell_Step_Ups": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-888"
+    },
+    "Dumbbell_Tricep_Extension_-Pronated_Grip": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-935"
+    },
+    "EZ-Bar_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-976"
+    },
+    "EZ-Bar_Skullcrusher": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-246"
+    },
+    "Exercise_Ball_Crunch": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1047"
+    },
+    "Exercise_Ball_Pull-In": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1048"
+    },
+    "Face_Pull": {
+      "source": "open-exercises-3d",
+      "originalId": "gw-cable-face-pull"
+    },
+    "Flat_Bench_Cable_Flyes": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-273"
+    },
+    "Flat_Bench_Lying_Leg_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-99"
+    },
+    "Front_Barbell_Squat": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-889"
+    },
+    "Front_Barbell_Squat_To_A_Bench": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-890"
+    },
+    "Front_Cable_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-56"
+    },
+    "Front_Dumbbell_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-146"
+    },
+    "Front_Raise_And_Pullover": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-279"
+    },
+    "Front_Two-Dumbbell_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1338"
+    },
+    "Glute_Kickback": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-990"
+    },
+    "Goblet_Squat": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-203"
+    },
+    "Good_Morning": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-423"
+    },
+    "Hack_Squat": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-870"
+    },
+    "Hammer_Curls": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-272"
+    },
+    "Hammer_Grip_Incline_DB_Bench_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-282"
+    },
+    "Hamstring-SMR": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1855"
+    },
+    "Handstand_Push-Ups": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-282"
+    },
+    "Hanging_Leg_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-979"
+    },
+    "High_Cable_Curls": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-979"
+    },
+    "Hyperextensions_Back_Extensions": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-301"
+    },
+    "Iliotibial_Tract-SMR": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1857"
+    },
+    "Incline_Barbell_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-922"
+    },
+    "Incline_Cable_Flye": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-287"
+    },
+    "Incline_Dumbbell_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-204"
+    },
+    "Incline_Dumbbell_Flyes": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-308"
+    },
+    "Incline_Dumbbell_Flyes_-_With_A_Twist": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-299"
+    },
+    "Incline_Dumbbell_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-350"
+    },
+    "Incline_Inner_Biceps_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-981"
+    },
+    "Inverted_Row": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1198"
+    },
+    "Iron_Cross": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-891"
+    },
+    "Isometric_Neck_Exercise_-_Front_And_Back": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-33"
+    },
+    "Isometric_Neck_Exercise_-_Sides": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-36"
+    },
+    "JM_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1302"
+    },
+    "Jefferson_Squats": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-892"
+    },
+    "Kettlebell_One-Legged_Deadlift": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1641"
+    },
+    "Knee_Circles": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1029"
+    },
+    "Kneeling_Cable_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-925"
+    },
+    "Leg_Extensions": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-369"
+    },
+    "Leg_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-371"
+    },
+    "Leverage_Chest_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-129"
+    },
+    "Leverage_Decline_Chest_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1831"
+    },
+    "Leverage_Iso_Row": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1725"
+    },
+    "Leverage_Shoulder_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-543"
+    },
+    "Low_Cable_Crossover": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1296"
+    },
+    "Low_Cable_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-926"
+    },
+    "Lying_Cable_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-982"
+    },
+    "Lying_Close-Grip_Bar_Curl_On_High_Pulley": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-983"
+    },
+    "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-927"
+    },
+    "Lying_Close-Grip_Barbell_Triceps_Press_To_Chin": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-928"
+    },
+    "Lying_Dumbbell_Tricep_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-929"
+    },
+    "Lying_High_Bench_Barbell_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-984"
+    },
+    "Lying_Leg_Curls": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-468"
+    },
+    "Lying_Machine_Squat": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-895"
+    },
+    "Lying_Supine_Dumbbell_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-985"
+    },
+    "Lying_Triceps_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-931"
+    },
+    "Machine_Bench_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-305"
+    },
+    "Machine_Bicep_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1424"
+    },
+    "Machine_Preacher_Curls": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-2020"
+    },
+    "Machine_Shoulder_Military_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-543"
+    },
+    "Machine_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-960"
+    },
+    "Narrow_Stance_Hack_Squats": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-896"
+    },
+    "Narrow_Stance_Leg_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-894"
+    },
+    "Narrow_Stance_Squats": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-897"
+    },
+    "Neck_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-309"
+    },
+    "Oblique_Crunches_-_On_The_Floor": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-576"
+    },
+    "One-Arm_Flat_Bench_Dumbbell_Flye": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-321"
+    },
+    "One-Arm_Side_Deadlift": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-900"
+    },
+    "One-Legged_Cable_Kickback": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-453"
+    },
+    "One_Arm_Dumbbell_Bench_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-312"
+    },
+    "One_Arm_Dumbbell_Preacher_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-987"
+    },
+    "One_Arm_Floor_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-318"
+    },
+    "One_Arm_Supinated_Dumbbell_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-936"
+    },
+    "Overhead_Cable_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-988"
+    },
+    "Overhead_Squat": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-901"
+    },
+    "Pallof_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1194"
+    },
+    "Parallel_Bar_Dip": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-194"
+    },
+    "Piriformis-SMR": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1859"
+    },
+    "Plie_Dumbbell_Squat": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-902"
+    },
+    "Plyo_Push-up": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1982"
+    },
+    "Preacher_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-989"
+    },
+    "Preacher_Hammer_Dumbbell_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-990"
+    },
+    "Pullups": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-475"
+    },
+    "Push-Ups_-_Close_Triceps_Position": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-937"
+    },
+    "Push-Ups_With_Feet_Elevated": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-330"
+    },
+    "Push-Ups_With_Feet_On_An_Exercise_Ball": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-337"
+    },
+    "Pushups": {
+      "source": "musclelib"
+    },
+    "Quadriceps-SMR": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1858"
+    },
+    "Rack_Pulls": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-484"
+    },
+    "Reverse_Barbell_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1290"
+    },
+    "Reverse_Flyes": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-828"
+    },
+    "Reverse_Grip_Bent-Over_Rows": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-119"
+    },
+    "Reverse_Grip_Triceps_Pushdown": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-938"
+    },
+    "Reverse_Plate_Curls": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-991"
+    },
+    "Reverse_Triceps_Bench_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-939"
+    },
+    "Rocking_Standing_Calf_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1030"
+    },
+    "Romanian_Deadlift": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-507"
+    },
+    "Rope_Straight-Arm_Pulldown": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1726"
+    },
+    "Russian_Twist": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1193"
+    },
+    "Seated_Barbell_Military_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-42"
+    },
+    "Seated_Bent-Over_Rear_Delt_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-487"
+    },
+    "Seated_Cable_Rows": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1117"
+    },
+    "Seated_Calf_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-2015"
+    },
+    "Seated_Close-Grip_Concentration_Barbell_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-992"
+    },
+    "Seated_Dumbbell_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1289"
+    },
+    "Seated_Dumbbell_Palms-Up_Wrist_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1333"
+    },
+    "Seated_Leg_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-474"
+    },
+    "Seated_One-arm_Cable_Pulley_Rows": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1621"
+    },
+    "Seated_Palm-Up_Barbell_Wrist_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-51"
+    },
+    "Seated_Triceps_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-943"
+    },
+    "Side_Lateral_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-90"
+    },
+    "Single_Leg_Glute_Bridge": {
+      "source": "open-exercises-3d",
+      "originalId": "gw-single-leg-glute-bridge"
+    },
+    "Smith_Machine_Bench_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-343"
+    },
+    "Smith_Machine_Close-Grip_Bench_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-598"
+    },
+    "Smith_Machine_Incline_Bench_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-355"
+    },
+    "Smith_Machine_Reverse_Calf_Raises": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1032"
+    },
+    "Smith_Machine_Squat": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1747"
+    },
+    "Smith_Machine_Upright_Row": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-72"
+    },
+    "Speed_Squats": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-903"
+    },
+    "Spider_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-995"
+    },
+    "Split_Squat_with_Dumbbells": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1706"
+    },
+    "Squats_-_With_Bands": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-904"
+    },
+    "Standing_Barbell_Calf_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1033"
+    },
+    "Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-945"
+    },
+    "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-946"
+    },
+    "Standing_Biceps_Cable_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-962"
+    },
+    "Standing_Calf_Raises": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-622"
+    },
+    "Standing_Dumbbell_Reverse_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1008"
+    },
+    "Standing_Dumbbell_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-947"
+    },
+    "Standing_Dumbbell_Upright_Row": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-694"
+    },
+    "Standing_Hip_Circles": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1862"
+    },
+    "Standing_Inner-Biceps_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-996"
+    },
+    "Standing_Leg_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-477"
+    },
+    "Standing_Low-Pulley_Deltoid_Raise": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1378"
+    },
+    "Standing_Low-Pulley_One-Arm_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-948"
+    },
+    "Standing_Military_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1893"
+    },
+    "Standing_One-Arm_Cable_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-997"
+    },
+    "Standing_One-Arm_Dumbbell_Curl_Over_Incline_Bench": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-998"
+    },
+    "Standing_Overhead_Barbell_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-950"
+    },
+    "Standing_Towel_Triceps_Extension": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-951"
+    },
+    "Straight-Arm_Dumbbell_Pullover": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-346"
+    },
+    "Straight-Arm_Pulldown": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1726"
+    },
+    "Sumo_Deadlift": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-630"
+    },
+    "Superman": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-636"
+    },
+    "Suspended_Row": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-959"
+    },
+    "T-Bar_Row_with_Handle": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-919"
+    },
+    "Tate_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-952"
+    },
+    "Thigh_Abductor": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-905"
+    },
+    "Thigh_Adductor": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-906"
+    },
+    "Tricep_Dumbbell_Kickback": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-655"
+    },
+    "Triceps_Pushdown": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1185"
+    },
+    "Triceps_Pushdown_-_Rope_Attachment": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-955"
+    },
+    "Triceps_Pushdown_-_V-Bar_Attachment": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-956"
+    },
+    "Two-Arm_Dumbbell_Preacher_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-999"
+    },
+    "Underhand_Cable_Pulldowns": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-398"
+    },
+    "Upright_Barbell_Row": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-75"
+    },
+    "Upright_Cable_Row": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-79"
+    },
+    "Upright_Row_-_With_Bands": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-395"
+    },
+    "V-Bar_Pulldown": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-695"
+    },
+    "V-Bar_Pullup": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1696"
+    },
+    "Weighted_Ball_Side_Bend": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-957"
+    },
+    "Weighted_Crunches": {
+      "source": "open-exercises-3d",
+      "originalId": "wger-1648"
+    },
+    "Weighted_Sissy_Squat": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-907"
+    },
+    "Wide-Grip_Barbell_Bench_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-358"
+    },
+    "Wide-Grip_Decline_Barbell_Bench_Press": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-362"
+    },
+    "Wide-Grip_Decline_Barbell_Pullover": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-302"
+    },
+    "Wide-Grip_Standing_Barbell_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1000"
+    },
+    "Wide_Stance_Barbell_Squat": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-908"
+    },
+    "Zercher_Squats": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-909"
+    },
+    "Zottman_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1001"
+    },
+    "Zottman_Preacher_Curl": {
+      "source": "open-exercises-3d",
+      "originalId": "everkinetic-1002"
+    }
+  }
+}

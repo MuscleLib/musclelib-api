@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
+const { getAnimation } = require("../../animations");
 const missingInstructions = require("../../missingInstructions");
 
 const maxLimit = 100;
@@ -127,6 +128,11 @@ const errorMessages = {
     pt: "Imagem não encontrada no banco de dados, verifique o nome e tente novamente",
     es: "Imagen no encontrada en la base de datos, compruebe el nombre e inténtelo de nuevo",
   },
+  noAnimation: {
+    en: "This exercise does not have an animation yet.",
+    pt: "Este exercício ainda não tem animação.",
+    es: "Este ejercicio todavía no tiene animación.",
+  },
 };
 
 const supportedLanguages = ["en", "pt", "es"];
@@ -144,6 +150,7 @@ const validFields = [
   "instructions",
   "category",
   "images",
+  "animation",
   "name",
   "id",
 ];
@@ -516,6 +523,11 @@ const setSerializedField = (result, exercise, field, lang, imageFormatter) => {
     return;
   }
 
+  if (field === "animation") {
+    result.animation = getAnimation(exercise.id);
+    return;
+  }
+
   if (exercise[field] !== undefined) {
     result[field] = localizeValue(exercise[field], lang);
   }
@@ -545,6 +557,7 @@ const serializeExercise = (exercise, lang, fields, options = {}) => {
     ...normalizedExercise,
     _id: normalizedExercise._id,
     images: imageFormatter(normalizedExercise),
+    animation: getAnimation(normalizedExercise.id),
     id: normalizedExercise.id,
   };
 
