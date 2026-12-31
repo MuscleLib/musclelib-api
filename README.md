@@ -1,6 +1,6 @@
 # MuscleLib API
 
-![Version](https://img.shields.io/badge/version-2.5.4-orange.svg) ![Node.js](https://img.shields.io/badge/node.js-%3E%3D20%20%3C25-green.svg) ![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Version](https://img.shields.io/badge/version-2.5.5-orange.svg) ![Node.js](https://img.shields.io/badge/node.js-%3E%3D20%20%3C25-green.svg) ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ## About
 
@@ -29,7 +29,7 @@ Search uses **fuzzy matching** via Fuse.js, so you don't need exact spelling. Fi
 - **Advanced Filters** — Filter by force, level, mechanic, equipment, category, and muscles
 - **Field Selection** — Request only the fields you need to reduce payload
 - **Exercise Images** — Two high-quality images per exercise
-- **Exercise Animations** — Looping 3D animation for 300 exercises, with open licenses
+- **Exercise Animations** — Looping 3D animation for 310 exercises, with open licenses
 - **Filter Options** — Discover available filter values via `/filters` endpoint
 - **Health Check** — Simple `/api/ping` endpoint
 - **Statistics** — Exercise, image and animation count via `/stats`
@@ -371,7 +371,7 @@ curl "https://libapi.vercel.app/stats"
 {
   "totalExercises": 1000,
   "totalImages": 2000,
-  "totalAnimations": 300
+  "totalAnimations": 310
 }
 ```
 
