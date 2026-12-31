@@ -1,42 +1,46 @@
-// Temporary Cloudflare Worker that copies photos from the public API to R2, without access keys:
-// the bucket comes from the binding PHOTOS. It only writes known photo names that are not there yet.
+// Temporary Cloudflare Worker that copies photos and animations from this public repository to R2,
+// without access keys: the bucket comes from the binding MEDIA and the branch from the text binding BRANCH.
+// It only writes known file names that are not there yet.
 // Called by scripts/upload-media.js. Remove the Worker when the copy ends.
-const SOURCE = "https://libapi.vercel.app/exercises";
-const PREFIX = "exercises/v1";
+const SOURCE = "https://raw.githubusercontent.com/MuscleLib/musclelib-api";
 const MAX_PER_CALL = 40; // The free plan allows 50 external requests per call.
-const PHOTO = /^[\w.,'()&+-]+\/[01]\.jpg$/;
+const KINDS = [
+  { name: /^exercises\/([\w.,'()&+-]+\/[01]\.jpg)$/, prefix: "exercises/v1", type: "image/jpeg" },
+  { name: /^animations\/([\w,'()&+-][\w.,'()&+-]*\.webp)$/, prefix: "animations/v1", type: "image/webp" },
+];
 
-const copy = async (bucket, photo) => {
-  const key = `${PREFIX}/${photo}`;
-  if (await bucket.head(key)) return "skipped";
+const findKind = (file) => KINDS.find(({ name }) => name.test(file));
 
-  const url = `${SOURCE}/${photo.split("/").map(encodeURIComponent).join("/")}`;
-  // Manual, because the API may already be redirecting to this bucket.
-  const response = await fetch(url, { redirect: "manual" });
-  if (response.status !== 200 || response.headers.get("content-type") !== "image/jpeg") {
-    throw new Error(`source answered ${response.status}`);
+const copy = async (env, file) => {
+  const { name, prefix, type } = findKind(file);
+  const key = `${prefix}/${file.match(name)[1]}`;
+  if (await env.MEDIA.head(key)) return "skipped";
+
+  const response = await fetch(`${SOURCE}/${env.BRANCH}/${file.split("/").map(encodeURIComponent).join("/")}`);
+  if (response.status !== 200 || response.headers.get("content-type") !== type) {
+    throw new Error(`source answered ${response.status} ${response.headers.get("content-type")}`);
   }
-  await bucket.put(key, await response.arrayBuffer(), {
-    httpMetadata: { contentType: "image/jpeg", cacheControl: "public, max-age=31536000, immutable" },
+  await env.MEDIA.put(key, await response.arrayBuffer(), {
+    httpMetadata: { contentType: type, cacheControl: "public, max-age=31536000, immutable" },
   });
   return "copied";
 };
 
 export default {
   async fetch(request, env) {
-    if (request.method !== "POST") return new Response("Send a list of photos with POST.", { status: 405 });
+    if (request.method !== "POST") return new Response("Send a list of files with POST.", { status: 405 });
 
-    const photos = await request.json().catch(() => null);
-    const isValid = Array.isArray(photos) && photos.length <= MAX_PER_CALL
-      && photos.every((photo) => typeof photo === "string" && PHOTO.test(photo) && !photo.startsWith("."));
-    if (!isValid) return Response.json({ message: `Send up to ${MAX_PER_CALL} photo names.` }, { status: 400 });
+    const files = await request.json().catch(() => null);
+    const isValid = Array.isArray(files) && files.length <= MAX_PER_CALL
+      && files.every((file) => typeof file === "string" && !file.includes("..") && findKind(file));
+    if (!isValid) return Response.json({ message: `Send up to ${MAX_PER_CALL} file names.` }, { status: 400 });
 
     const result = { copied: 0, skipped: 0, failed: [] };
-    await Promise.all(photos.map(async (photo) => {
+    await Promise.all(files.map(async (file) => {
       try {
-        result[await copy(env.PHOTOS, photo)] += 1;
+        result[await copy(env, file)] += 1;
       } catch (error) {
-        result.failed.push(`${photo}: ${error.message}`);
+        result.failed.push(`${file}: ${error.message}`);
       }
     }));
     return Response.json(result);

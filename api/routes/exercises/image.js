@@ -1,16 +1,8 @@
-const fs = require("fs");
-
 const { setImageCache } = require("../../httpCache");
-const { IMAGES_DIRECTORY, findImage, redirectToMedia } = require("../../media");
+const exerciseIds = require("../../exerciseIds");
+const { findImage, redirectToMedia } = require("../../media");
 const suggestExerciseId = require("../../suggestExerciseId");
 const { errorMessages, getHeaderLanguage } = require("./shared");
-
-// Every exercise has a folder named after its ID. The files only change with a deploy.
-const exerciseIds = new Set(
-  fs.readdirSync(IMAGES_DIRECTORY, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name),
-);
 
 module.exports = (req, res) => {
   const { exerciseName, imageIndex } = req.params;

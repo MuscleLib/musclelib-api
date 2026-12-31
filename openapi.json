@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "MuscleLib API",
-    "version": "2.4.1",
+    "version": "2.5.0",
     "description": "Free exercise catalog in English, Portuguese and Spanish. No API key required.",
     "license": {
       "name": "MIT",
@@ -350,6 +350,61 @@
         }
       }
     },
+    "/api/exercises/{exerciseId}/animation.webp": {
+      "get": {
+        "operationId": "getExerciseAnimation",
+        "summary": "Get an exercise animation",
+        "description": "Looping animation of the whole movement. Not every exercise has one: check the animation field.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/exerciseId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "WebP animation.",
+            "content": {
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "contentMediaType": "image/webp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Unknown exercise. availableOptions suggests the closest ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The exercise has no animation yet.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/stats": {
       "get": {
         "operationId": "getStats",
@@ -458,6 +513,7 @@
               "instructions",
               "category",
               "images",
+              "animation",
               "name",
               "id"
             ]
@@ -634,6 +690,17 @@
             "items": {
               "type": "string"
             }
+          },
+          "animation": {
+            "description": "null when the exercise has no animation yet.",
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Animation"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         }
       },
@@ -734,13 +801,17 @@
         "type": "object",
         "required": [
           "totalExercises",
-          "totalImages"
+          "totalImages",
+          "totalAnimations"
         ],
         "properties": {
           "totalExercises": {
             "type": "integer"
           },
           "totalImages": {
+            "type": "integer"
+          },
+          "totalAnimations": {
             "type": "integer"
           }
         }
@@ -771,6 +842,37 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      },
+      "Animation": {
+        "type": "object",
+        "description": "Looping WebP animation with a transparent background. The license requires showing author and license next to it.",
+        "required": [
+          "path",
+          "author",
+          "license",
+          "licenseUrl",
+          "sourceUrl"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Relative to /api/exercises/, like images."
+          },
+          "author": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "licenseUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "sourceUrl": {
+            "type": "string",
+            "format": "uri"
           }
         }
       }

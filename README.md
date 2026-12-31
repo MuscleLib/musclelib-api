@@ -1,6 +1,6 @@
 # MuscleLib API
 
-![Version](https://img.shields.io/badge/version-2.4.0-orange.svg) ![Node.js](https://img.shields.io/badge/node.js-%3E%3D20%20%3C25-green.svg) ![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Version](https://img.shields.io/badge/version-2.5.0-orange.svg) ![Node.js](https://img.shields.io/badge/node.js-%3E%3D20%20%3C25-green.svg) ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ## About
 
@@ -29,9 +29,10 @@ Search uses **fuzzy matching** via Fuse.js, so you don't need exact spelling. Fi
 - **Advanced Filters** — Filter by force, level, mechanic, equipment, category, and muscles
 - **Field Selection** — Request only the fields you need to reduce payload
 - **Exercise Images** — Two high-quality images per exercise
+- **Exercise Animations** — Looping 3D animation for 274 exercises, with open licenses
 - **Filter Options** — Discover available filter values via `/filters` endpoint
 - **Health Check** — Simple `/api/ping` endpoint
-- **Statistics** — Exercise and image count via `/stats`
+- **Statistics** — Exercise, image and animation count via `/stats`
 
 ## Base URL
 
@@ -125,7 +126,7 @@ Only the parameters in the table above are accepted, and `id` may appear only on
 
 The maximum `limit` is now **100**; larger values return a localized HTTP 400 error rather than being silently clamped. The `page` value and offset (`page * limit`) must fit within JavaScript's safe integer range (maximum `9007199254740991`). Excessive pages have a dedicated localized error, and excessive offsets report the maximum page allowed for the requested limit.
 
-Valid `fields` values: `name`, `force`, `level`, `mechanic`, `equipment`, `primaryMuscles`, `secondaryMuscles`, `instructions`, `category`, `images`, `id`.
+Valid `fields` values: `name`, `force`, `level`, `mechanic`, `equipment`, `primaryMuscles`, `secondaryMuscles`, `instructions`, `category`, `images`, `animation`, `id`.
 
 Send field selection as one comma-separated parameter (for example, `fields=name,images`). Repeated `fields` parameters return a JSON validation error with HTTP 400 in both listing and search.
 
@@ -154,7 +155,14 @@ curl "https://libapi.vercel.app/api/exercises?lang=en&page=0&limit=5&force=pull"
       "Curl the barbell up towards your chest..."
     ],
     "category": "strength",
-    "images": ["Barbell_Curl/0.jpg", "Barbell_Curl/1.jpg"]
+    "images": ["Barbell_Curl/0.jpg", "Barbell_Curl/1.jpg"],
+    "animation": {
+      "path": "Barbell_Curl/animation.webp",
+      "author": "MuscleLib, adapted from human-muscle-rig...",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://github.com/robin38n/human-muscle-rig"
+    }
   }
 ]
 ```
@@ -326,13 +334,32 @@ curl "https://libapi.vercel.app/api/exercises/Barbell_Curl/0.jpg" -o image.jpg
 
 ---
 
+### Get Exercise Animation
+
+```http
+GET /api/exercises/{exerciseName}/animation.webp
+```
+
+Serves a looping WebP animation of the whole movement, with a transparent background. Not every exercise has one: `animation` is `null` in the exercise when it is missing.
+
+**Example:**
+```bash
+curl -L "https://libapi.vercel.app/api/exercises/Barbell_Curl/animation.webp" -o animation.webp
+```
+
+**Response:** WebP animation (200), or JSON error: unknown exercise (400) or no animation yet (404).
+
+Animations are not under the MIT license. Show `author` and `license` with its link wherever you use one. See [`animations/LICENSE.md`](animations/LICENSE.md).
+
+---
+
 ### Statistics
 
 ```http
 GET /stats
 ```
 
-Returns total exercise and image counts.
+Returns total exercise, image and animation counts.
 
 **Example:**
 ```bash
@@ -343,7 +370,8 @@ curl "https://libapi.vercel.app/stats"
 ```json
 {
   "totalExercises": 1000,
-  "totalImages": 2000
+  "totalImages": 2000,
+  "totalAnimations": 274
 }
 ```
 

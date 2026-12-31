@@ -4,6 +4,7 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
 
+const { countAnimations } = require("../api/animations");
 const { requireDatabase } = require("../api/database");
 const exerciseRoutes = require("../api/exerciseRoutes");
 const imageRoutes = require("../api/imageRoutes");
@@ -59,7 +60,7 @@ app.get("/stats", requireDatabase, async (req, res) => {
   try {
     const totalExercises = await Exercise.countDocuments({});
     const totalImages = totalExercises * 2;
-    res.json({ totalExercises, totalImages });
+    res.json({ totalExercises, totalImages, totalAnimations: countAnimations() });
   } catch (error) {
     logInternalError("[stats] Failed to count exercises", error);
     res.status(500).json({ message: "Erro ao buscar estatísticas" });

@@ -312,6 +312,7 @@ describe("exercise shared helpers", () => {
         instructions: ["Deite no banco.", "Empurre a barra."],
         category: "forca",
         images: exercise.images,
+        animation: null,
       });
     });
 
@@ -328,6 +329,7 @@ describe("exercise shared helpers", () => {
         instructions: ["Acuéstese en el banco.", "Empuje la barra hacia arriba."],
         category: "fortaleza",
         images: exercise.images,
+        animation: null,
       });
     });
 
